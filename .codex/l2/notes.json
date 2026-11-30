@@ -1,0 +1,196 @@
+[
+  {
+    "n": 1,
+    "title": "Android Studio, Project & Lifecycle",
+    "time": 15,
+    "note": "Сегодня объясняю L2: среду Android Studio, файлы проекта и жизненный цикл Activity. Обещание группе: к концу будет понятно, что происходит с приложением при запуске, Home и повороте. В конце будут три вопроса.",
+    "say": "Today I will explain Android Studio, the project structure, and the Activity lifecycle.",
+    "sources": [
+      "https://developer.android.com/studio/intro",
+      "https://developer.android.com/guide/components/activities/activity-lifecycle",
+      "Android Studio icon: installed application, Contents/Resources/studio.icns"
+    ]
+  },
+  {
+    "n": 2,
+    "title": "Your workspace in Android Studio",
+    "time": 35,
+    "note": "IDE означает integrated development environment, то есть среда разработки. На реальном скриншоте слева список файлов, в центре редактор Kotlin, справа Preview интерфейса. Preview помогает смотреть UI, а полноценное поведение проверяют запуском на устройстве или эмуляторе. Не нужно читать мелкий код на картинке: показывай три зоны.",
+    "say": "Android Studio is the official IDE for Android. The project is on the left, the code is in the center, and the UI preview is on the right.",
+    "sources": [
+      "https://developer.android.com/studio/intro",
+      "https://developer.android.com/codelabs/basic-android-kotlin-compose-first-app",
+      "Image: https://developer.android.com/static/codelabs/basic-android-kotlin-compose-first-app/img/c24906abb54b261a.png"
+    ]
+  },
+  {
+    "n": 3,
+    "title": "Creating a Compose project",
+    "time": 30,
+    "note": "В окне New Project выбираем Empty Activity, если делаем Compose. Затем задаём имя, package name, папку и minimum SDK. Package name обычно выглядит как com.example.myapp. Minimum SDK означает самую старую поддерживаемую версию Android. После создания ждём Gradle Sync, чтобы IDE загрузила настройки проекта. Точное расположение элементов зависит от версии Studio.",
+    "say": "For a Compose project, choose Empty Activity, use Kotlin, set the minimum SDK, and let Gradle sync.",
+    "sources": [
+      "https://developer.android.com/codelabs/basic-android-kotlin-compose-first-app",
+      "https://developer.android.com/develop/ui/compose/setup"
+    ]
+  },
+  {
+    "n": 4,
+    "title": "Four places to know in a project",
+    "time": 45,
+    "note": "Начинающему достаточно запомнить четыре группы. Manifest описывает компоненты и разрешения. Kotlin-файлы содержат код, например MainActivity.kt. В res лежат изображения, строки и другие ресурсы. Gradle Scripts содержат настройки сборки. Android view группирует файлы для удобства, это не буквальное дерево папок на диске. Kotlin-файлы могут лежать в каталоге java, это нормально.",
+    "say": "The manifest describes the app. Kotlin files contain the code. Resources contain strings and images. Gradle files configure the build.",
+    "sources": [
+      "https://developer.android.com/studio/projects",
+      "https://developer.android.com/studio/intro"
+    ]
+  },
+  {
+    "n": 5,
+    "title": "Gradle builds. The SDK provides APIs",
+    "time": 40,
+    "note": "Gradle управляет сборкой: обрабатывает код и ресурсы, подключает зависимости и создаёт пакет приложения. Android SDK даёт Android API и инструменты. Важно различать три параметра. minSdk: где приложение вообще можно установить. compileSdk: какие API известны компилятору. targetSdk: под какие изменения поведения Android приложение заявляет поддержку. Значения в примере взяты из RateRadar, их не надо учить как универсально правильные.",
+    "say": "Gradle builds the app. The SDK provides Android APIs and tools. Minimum, compile, and target SDK answer different questions.",
+    "sources": [
+      "https://developer.android.com/build",
+      "Local example: app/build.gradle.kts"
+    ]
+  },
+  {
+    "n": 6,
+    "title": "MainActivity hosts the app’s UI",
+    "time": 45,
+    "note": "Activity — компонент Android, через который пользователь взаимодействует с приложением. В современном Compose-приложении одна Activity может показывать несколько экранов. Система создаёт экземпляр и вызывает onCreate. Внутри мы сначала вызываем super.onCreate, затем setContent задаёт Compose UI. Это сокращённый учебный пример: импорты и оформление скрыты. Не нужно объяснять Compose подробно, это тема L4.",
+    "say": "An Activity hosts the user interface. Android calls onCreate when it creates that Activity instance. setContent defines the Compose UI.",
+    "sources": [
+      "https://developer.android.com/develop/ui/compose/tutorial",
+      "https://developer.android.com/codelabs/basic-android-kotlin-compose-activity-lifecycle"
+    ]
+  },
+  {
+    "n": 7,
+    "title": "Running the app and reading Logcat",
+    "time": 40,
+    "note": "Вверху Android Studio выбираем эмулятор или подключённый телефон и нажимаем Run. Эмулятор запускает виртуальное Android-устройство. Logcat показывает сообщения приложения и системы. Чтобы наблюдать жизненный цикл, добавляем Log.d внутри callback. На скриншоте фильтр tag:MainActivity и сообщение onCreate Called. Это реальный пример из документации, не результат нового запуска RateRadar.",
+    "say": "Choose an emulator or a connected phone, then click Run. Logcat lets us see which lifecycle callbacks actually run.",
+    "sources": [
+      "https://developer.android.com/studio/run",
+      "https://developer.android.com/studio/debug/logcat",
+      "https://developer.android.com/codelabs/basic-android-kotlin-compose-activity-lifecycle"
+    ]
+  },
+  {
+    "n": 8,
+    "title": "The Activity lifecycle",
+    "time": 35,
+    "note": "Lifecycle — состояния одного экземпляра Activity и переходы между ними. Android вызывает callbacks при этих переходах. На официальной схеме снизу вверх Activity создаётся, становится видимой и активной. В обратную сторону она может приостановиться, перестать быть видимой и уничтожиться. Возврат возможен без создания нового экземпляра. Не перечисляй все стрелки: дальше разберём знакомые действия пользователя. Звёздочка у onRestart означает возврат после onStop.",
+    "say": "The lifecycle describes how an Activity changes state. Android calls methods when it is created, shown, paused, stopped, or destroyed.",
+    "sources": [
+      "https://developer.android.com/codelabs/basic-android-kotlin-compose-activity-lifecycle",
+      "https://developer.android.com/guide/components/activities/activity-lifecycle"
+    ]
+  },
+  {
+    "n": 9,
+    "title": "A new Activity starts in this order",
+    "time": 25,
+    "note": "Три метода запуска идут по порядку. onCreate — подготовить новый экземпляр. onStart — Activity становится видимой. onResume — она активна и готова к взаимодействию. Запомни формулу: создать, показать, взаимодействовать. onCreate вызывается один раз для экземпляра, а не один раз за всё время существования приложения. После пересоздания будет новый onCreate.",
+    "say": "First, create the Activity. Then make it visible. Finally, make it interactive: onCreate, onStart, onResume.",
+    "sources": [
+      "https://developer.android.com/guide/components/activities/activity-lifecycle",
+      "https://developer.android.com/codelabs/basic-android-kotlin-compose-activity-lifecycle"
+    ]
+  },
+  {
+    "n": 10,
+    "title": "Paused and stopped are different",
+    "time": 35,
+    "note": "onPause означает переход из активного состояния. Activity при этом ещё может быть видна, например под полупрозрачной Activity. onStop означает, что Activity уже не видна. Простой пример: полупрозрачная Activity может только приостановить нижнюю, а Home полностью её скрывает. Не говори, что любое обычное диалоговое окно обязательно вызывает onPause: диалог внутри той же Activity может его не вызвать.",
+    "say": "A paused Activity can still be visible. A stopped Activity is no longer visible. This difference matters for resources and UI work.",
+    "sources": [
+      "https://developer.android.com/guide/components/activities/activity-lifecycle",
+      "https://developer.android.com/guide/components/activities/state-changes"
+    ]
+  },
+  {
+    "n": 11,
+    "title": "Home, then back to the app",
+    "time": 40,
+    "note": "Представь: приложение открыто, нажали Home, затем сразу вернулись через список недавних приложений. При уходе будут onPause и onStop. Если тот же экземпляр остался в памяти, при возвращении будут onRestart, onStart и onResume. onCreate повторно не нужен. Условие важно: если Android завершил процесс в фоне, потребуется новый экземпляр и снова onCreate.",
+    "say": "If the same Activity instance survives, returning from Home calls onRestart, onStart, and onResume. It does not need a new onCreate.",
+    "sources": [
+      "https://developer.android.com/guide/components/activities/state-changes"
+    ]
+  },
+  {
+    "n": 12,
+    "title": "Rotation can create a new Activity",
+    "time": 45,
+    "note": "При обычной обработке изменения конфигурации Android уничтожает старую Activity и создаёт новую. Для активной Activity типичная последовательность: onPause, onStop, onDestroy, затем у нового экземпляра onCreate, onStart, onResume. Поэтому обычное поле внутри старого объекта может потеряться. На слайде скриншот твоего RateRadar в альбомной ориентации: строка поиска и фильтр — примеры состояния, которое пользователь ожидает сохранить. Скриншот иллюстрирует UI, сам по себе не доказывает последовательность callbacks. Для лёгкого состояния в Compose есть rememberSaveable, а ViewModel подробнее будет в L6.",
+    "say": "By default, rotation recreates the Activity. The old instance is destroyed and a new one is created. The user still expects the screen state to survive.",
+    "sources": [
+      "https://developer.android.com/guide/topics/resources/runtime-changes",
+      "https://developer.android.com/topic/libraries/architecture/saving-states",
+      "https://developer.android.com/guide/components/activities/state-changes",
+      "Local image: screenshots/sis4/rotated_list.png"
+    ]
+  },
+  {
+    "n": 13,
+    "title": "What to remember",
+    "time": 30,
+    "note": "Повтори три главные мысли: Android Studio — место работы, проект содержит код/ресурсы/настройки, lifecycle описывает состояние экземпляра Activity. Отдельно запомни ловушку: при завершении процесса onDestroy может не вызваться. Поэтому нельзя рассчитывать только на него для сохранения данных. Лёгкое UI-состояние сохраняют через механизмы saved state, постоянные данные — в хранилище. Детали хранения будут в L7.",
+    "say": "Android Studio is our workspace. The project contains the app’s files. The lifecycle tells us what happens to an Activity. Never rely only on onDestroy to save data.",
+    "sources": [
+      "https://developer.android.com/studio/intro",
+      "https://developer.android.com/studio/projects",
+      "https://developer.android.com/guide/components/activities/state-changes",
+      "https://developer.android.com/topic/libraries/architecture/saving-states"
+    ]
+  },
+  {
+    "n": 14,
+    "title": "Three questions for the class",
+    "time": 65,
+    "note": "Задавай вопросы по одному. Дай примерно 15–20 секунд на ответ. Не открывай следующий слайд, пока группа не ответила на все три. Ответы: 1) AndroidManifest.xml. 2) onRestart, onStart, onResume. 3) onPause. Во втором вопросе специально указано, что тот же экземпляр Activity сохранился. Первому правильно ответившему студенту преподаватель сможет начислить баллы по своим правилам.",
+    "say": "Let’s check our understanding. Please answer one question at a time.",
+    "sources": [
+      "https://developer.android.com/studio/projects",
+      "https://developer.android.com/guide/components/activities/state-changes",
+      "https://developer.android.com/guide/components/activities/activity-lifecycle"
+    ]
+  },
+  {
+    "n": 15,
+    "title": "Answers",
+    "time": 35,
+    "note": "Покажи ответы после обсуждения. Первый: разрешения указывают в AndroidManifest.xml. Второй: после Home сохранившийся экземпляр проходит onRestart, onStart и onResume. Третий: onPause допускает видимость, а после onStop Activity невидима. Закончить можно фразой: если помним, когда Activity создана, видна и активна, жизненный цикл уже понятен.",
+    "say": "The answers are AndroidManifest.xml, onRestart followed by onStart and onResume, and onPause.",
+    "sources": [
+      "https://developer.android.com/studio/projects",
+      "https://developer.android.com/guide/components/activities/state-changes",
+      "https://developer.android.com/guide/components/activities/activity-lifecycle"
+    ]
+  },
+  {
+    "n": 16,
+    "title": "Sources and further reading",
+    "time": 0,
+    "note": "Этот слайд служит справкой, его не нужно подробно проговаривать. Материал собран по официальным Android Developers. Иллюстрации Android Studio, дерева проекта, Logcat и lifecycle взяты из документации Google, лицензия контента обычно CC BY 4.0, кроме отдельно обозначенных элементов и торговых марок. Логотип Studio взят из установленного приложения, скриншот RateRadar из локального проекта.",
+    "say": "These are the official Android sources used for the presentation.",
+    "sources": [
+      "https://developer.android.com/studio/intro",
+      "https://developer.android.com/codelabs/basic-android-kotlin-compose-first-app",
+      "https://developer.android.com/studio/projects",
+      "https://developer.android.com/build",
+      "https://developer.android.com/develop/ui/compose/tutorial",
+      "https://developer.android.com/studio/run",
+      "https://developer.android.com/studio/debug/logcat",
+      "https://developer.android.com/guide/components/activities/activity-lifecycle",
+      "https://developer.android.com/codelabs/basic-android-kotlin-compose-activity-lifecycle",
+      "https://developer.android.com/guide/components/activities/state-changes",
+      "https://developer.android.com/guide/topics/resources/runtime-changes",
+      "https://developer.android.com/topic/libraries/architecture/saving-states"
+    ]
+  }
+]

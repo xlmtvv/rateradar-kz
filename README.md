@@ -42,9 +42,9 @@ The endpoint was opened in a browser before implementation:
 
 https://api.frankfurter.dev/v2/rates?base=USD&quotes=KZT
 
-It returns a JSON list with `date`, `base`, `quote` and `rate`. `ExchangeRateDto` matches these JSON fields; the existing ViewModel copies them into the app's `ExchangeRate` model. `ApiService.getRates()` is one suspend GET request. `RetrofitClient` uses `https://api.frankfurter.dev/` and `GsonConverterFactory`; no API key is needed.
+It returns a JSON list with `date`, `base`, `quote` and `rate`. `ExchangeRateDto` matches these JSON fields. `ExchangeRateRepositoryImpl` calls `ApiService.getRates()` and copies the fields into the app's `ExchangeRate` model. The Koin network module configures Retrofit with `https://api.frankfurter.dev/` and `GsonConverterFactory`. The endpoint is public.
 
-`RateRadarViewModel.onRetry()` calls the API inside `viewModelScope.launch` and puts the result in `uiState.exchangeRates`. Office Details displays it instead of its former hardcoded Buy/Sell blocks. This is a reference rate, not an individual exchange office's offer. Activity and composables do not make network requests.
+`RateRadarViewModel.onRetry()` calls the rate repository inside `viewModelScope.launch` and puts the result in `uiState.exchangeRates`. Office Details reads the market reference rate from that state and displays it.
 
 While loading, the existing loading indicator is shown. `IOException` produces a connection message; `HttpException` produces a different message with the HTTP status code. The existing Retry button makes another request.
 
@@ -77,9 +77,9 @@ After the moves, all ten ViewModel tests and the debug build passed. An Android 
 
 The [plan](design/SIS4_Architecture.md) was committed before the refactor. It lists the UiState fields, events and responsibilities.
 
-- `ExchangeOfficeRepository` owns the records and cities. `loadOffices()` uses `delay(1000)` and can simulate one failed request.
+- `ExchangeOfficeRepositoryImpl` owns the records and cities. `loadOffices()` uses `delay(1000)` and can simulate one failed request.
 - `RateRadarViewModel` owns the search, city, favorite IDs, selected office and loading/error status. Practice 8 also loads the reference rate here. It filters and finds records and updates the private `MutableStateFlow` with `copy()`. Screens get a public read-only `StateFlow`.
-- The ViewModel is created above `NavHost`, so its owner is the Activity and all three destinations share it.
+- `koinViewModel()` retrieves the ViewModel above `NavHost`, so its owner is the Activity and all three destinations share it.
 - `ExchangeOfficeListRoute`, `OfficeDetailsRoute` and `FavoritesRoute` collect state with `collectAsStateWithLifecycle()` and connect event callbacks.
 - Screen functions take `RateRadarUiState` and lambdas. They do not receive a ViewModel, load records or filter the source list.
 
@@ -169,17 +169,24 @@ Coroutine tests cover the delayed repository, content after loading, combined se
 ```text
 app/src/main/java/kz/edu/kbtu/rateradar/
 ├── MainActivity.kt
+├── RateRadarApplication.kt
 ├── data/
 │   ├── remote/
 │   │   ├── ApiService.kt
-│   │   ├── ExchangeRateDto.kt
-│   │   └── RetrofitClient.kt
-│   └── repository/ExchangeOfficeRepository.kt
+│   │   └── ExchangeRateDto.kt
+│   └── repository/
+│       ├── ExchangeOfficeRepositoryImpl.kt
+│       └── ExchangeRateRepositoryImpl.kt
+├── di/
+│   ├── AppModule.kt
+│   └── NetworkModule.kt
 ├── domain/
 │   ├── model/
 │   │   ├── ExchangeOffice.kt
 │   │   └── ExchangeRate.kt
-│   └── repository/ExchangeRateRepository.kt
+│   └── repository/
+│       ├── ExchangeOfficeRepository.kt
+│       └── ExchangeRateRepository.kt
 └── presentation/
     ├── UiState.kt
     ├── RateRadarUiState.kt

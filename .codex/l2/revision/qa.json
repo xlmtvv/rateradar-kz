@@ -1,0 +1,72 @@
+[
+  [
+    "Is MainActivity the whole application?",
+    "No. An Activity is one Android component that hosts a user interface. One Compose Activity can show several screens.",
+    "Activity - часть приложения. Не каждый экран обязан быть отдельной Activity."
+  ],
+  [
+    "Who calls onCreate? What does setContent do?",
+    "Android calls onCreate when it creates an Activity instance. We call setContent inside it to define the Compose UI.",
+    "onCreate вызывает система, а setContent уже вызываем мы в своём коде."
+  ],
+  [
+    "Why can a Kotlin file be inside a java folder?",
+    "Android projects allow Kotlin files in the java directory. The .kt extension tells us it is Kotlin code.",
+    "Такой каталог допустим. Android view может показывать общую группу kotlin+java."
+  ],
+  [
+    "What is the manifest used for?",
+    "It declares important information about the app, including its components and the permissions it needs.",
+    "Manifest содержит декларации. Логику поведения пишут в Kotlin."
+  ],
+  [
+    "What is the difference between Sync and Build?",
+    "Sync loads the Gradle configuration into Android Studio. A build compiles and packages the app. A successful sync does not guarantee a successful build.",
+    "Sync обновил настройки IDE, но ошибка в коде всё ещё может сломать сборку."
+  ],
+  [
+    "How are minSdk, compileSdk, and targetSdk different?",
+    "Minimum SDK is the oldest supported API level. Compile SDK controls the APIs available to the compiler. Target SDK selects the Android behavior the app targets.",
+    "Большой compileSdk не добавляет новый API старому телефону. targetSdk - не потолок версии."
+  ],
+  [
+    "Why use an emulator if Preview already shows the UI?",
+    "Preview helps us inspect the interface. An emulator runs Android and the app, so we can test lifecycle changes and device behavior.",
+    "Home, возврат и поворот проверяем запущенным приложением на устройстве."
+  ],
+  [
+    "Does onCreate run only once?",
+    "Once for that Activity instance. If Android creates a new instance, it calls onCreate again, followed by onStart and onResume.",
+    "Один раз для объекта, а не один раз навсегда для приложения."
+  ],
+  [
+    "What is the difference between onPause and onStop?",
+    "After onPause, the Activity can still be visible. After onStop, it is no longer visible.",
+    "Пример: полупрозрачная Activity может оставить нижнюю видимой, а Home полностью скрывает её."
+  ],
+  [
+    "What happens after Home and return?",
+    "Leaving calls onPause and onStop. If the same instance survives, returning calls onRestart, onStart, and onResume.",
+    "Если процесс завершили, нужен новый экземпляр и будет onCreate."
+  ],
+  [
+    "Why can rotation call onCreate again?",
+    "Rotation changes the device configuration. By default, Android destroys the old Activity and creates a new one.",
+    "Поэтому состояние обычного поля старого объекта само не сохраняется."
+  ],
+  [
+    "Is onDestroy guaranteed? How can UI state survive?",
+    "No. Android can kill a background process without calling onDestroy. Small UI state can use rememberSaveable to help restore it after recreation.",
+    "Не рассчитывай только на onDestroy. rememberSaveable не заменяет постоянное хранилище."
+  ],
+  [
+    "Why do we call super.onCreate?",
+    "It lets the parent Activity class perform its required setup before we add our own behavior.",
+    "override меняет реализацию, а super вызывает реализацию родителя."
+  ],
+  [
+    "What is Bundle? Why is there a question mark?",
+    "A Bundle holds key-value data. Here it can contain saved instance state. The question mark means the parameter can be null.",
+    "Если ранее сохранённого состояния нет, параметр может быть null. На слайде он назван state."
+  ]
+]

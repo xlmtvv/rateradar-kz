@@ -50,4 +50,20 @@
     <string name="error_network">Не удалось подключиться. Проверьте интернет и повторите попытку.</string>
     <string name="error_server">Ошибка сервера (HTTP %1$d). Повторите попытку.</string>
     <string name="retry">Повторить</string>
+
+    <string name="sign_up">Регистрация</string>
+    <string name="university_email">Университетская почта</string>
+    <string name="create_account">Создать аккаунт</string>
+    <string name="sign_up_failed">Не удалось создать аккаунт. Проверьте почту и пароль и попробуйте ещё раз.</string>
+    <string name="profile">Профиль</string>
+    <string name="signed_in">Вы вошли в аккаунт</string>
+    <string name="sign_out">Выйти из аккаунта</string>
+    <string name="sign_in">Войти</string>
+    <string name="switch_to_sign_in">Уже есть аккаунт? Войти</string>
+    <string name="switch_to_sign_up">Зарегистрироваться</string>
+    <string name="password">Пароль</string>
+    <string name="password_hint">Минимум 6 символов</string>
+    <string name="invalid_email">Введите корректный адрес почты.</string>
+    <string name="sign_in_failed">Не удалось войти. Проверьте почту и пароль.</string>
+    <string name="email_in_use">Эта почта уже зарегистрирована. Нажмите «Войти».</string>
 </resources>

@@ -3,11 +3,14 @@ package kz.edu.kbtu.rateradar.data.repository
 import java.io.IOException
 import kotlinx.coroutines.delay
 import kz.edu.kbtu.rateradar.domain.model.ExchangeOffice
+import kz.edu.kbtu.rateradar.domain.repository.ExchangeOfficeRepository
 
-class ExchangeOfficeRepository(private var shouldFail: Boolean = false) {
-    val cities = listOf(ALL_CITIES, "Almaty", "Astana", "Shymkent", "Karaganda")
+class ExchangeOfficeRepositoryImpl(
+    private var shouldFail: Boolean = false,
+) : ExchangeOfficeRepository {
+    override val cities = listOf(ExchangeOfficeRepository.ALL_CITIES, "Almaty", "Astana", "Shymkent", "Karaganda")
 
-    suspend fun loadOffices(): List<ExchangeOffice> {
+    override suspend fun loadOffices(): List<ExchangeOffice> {
         delay(1000)
         if (shouldFail) {
             shouldFail = false
@@ -39,8 +42,4 @@ class ExchangeOfficeRepository(private var shouldFail: Boolean = false) {
         ExchangeOffice(11, "Shymkent Plaza Obmen", "Shymkent", "Kunaev Blvd 9", "10:00 – 21:00", 512.10, 515.10, "10:45"),
         ExchangeOffice(12, "Respublika Currency", "Shymkent", "Respublika Ave 6", "09:00 – 18:00", 511.60, 514.50, "09:50"),
     )
-
-    companion object {
-        const val ALL_CITIES = "All"
-    }
 }

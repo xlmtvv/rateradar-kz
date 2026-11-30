@@ -26,6 +26,7 @@ fun ExchangeOfficeListRoute(
     viewModel: RateRadarViewModel,
     onOfficeClick: (Int) -> Unit,
     onOpenFavorites: () -> Unit,
+    onOpenProfile: () -> Unit,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     ExchangeOfficeListScreen(
@@ -38,6 +39,7 @@ fun ExchangeOfficeListRoute(
         },
         onFavoriteClick = viewModel::onFavoriteClick,
         onOpenFavorites = onOpenFavorites,
+        onOpenProfile = onOpenProfile,
         onRetry = viewModel::onRetry,
     )
 }

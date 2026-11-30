@@ -1,17 +1,19 @@
 package kz.edu.kbtu.rateradar.presentation.navigation
 
 import androidx.compose.runtime.Composable
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import kz.edu.kbtu.rateradar.presentation.RateRadarViewModel
+import kz.edu.kbtu.rateradar.presentation.screens.ProfileScreen
+import org.koin.androidx.compose.koinViewModel
 
 object Routes {
     const val OFFICES = "offices"
     const val DETAILS = "details/{officeId}"
+    const val PROFILE = "profile"
     const val FAVORITES = "favorites"
 
     fun details(officeId: Int) = "details/$officeId"
@@ -20,13 +22,14 @@ object Routes {
 @Composable
 fun RateRadarNavGraph() {
     val navController = rememberNavController()
-    val viewModel: RateRadarViewModel = viewModel(factory = RateRadarViewModel.Factory)
+    val viewModel: RateRadarViewModel = koinViewModel()
 
     NavHost(navController = navController, startDestination = Routes.OFFICES) {
         composable(Routes.OFFICES) {
             ExchangeOfficeListRoute(
                 viewModel = viewModel,
                 onOfficeClick = { id -> navController.navigate(Routes.details(id)) },
+                onOpenProfile = { navController.navigate(Routes.PROFILE) },
                 onOpenFavorites = { navController.navigate(Routes.FAVORITES) },
             )
         }
@@ -40,6 +43,9 @@ fun RateRadarNavGraph() {
                 viewModel = viewModel,
                 onBackClick = { navController.popBackStack() },
             )
+        }
+        composable(Routes.PROFILE) {
+            ProfileScreen(onBack = { navController.popBackStack() })
         }
         composable(Routes.FAVORITES) {
             FavoritesRoute(

@@ -2,10 +2,7 @@ package kz.edu.kbtu.rateradar.presentation
 
 import android.util.Log
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
 import java.io.IOException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -14,20 +11,18 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kz.edu.kbtu.rateradar.BuildConfig
 import kz.edu.kbtu.rateradar.R
-import kz.edu.kbtu.rateradar.data.remote.ApiService
-import kz.edu.kbtu.rateradar.data.repository.ExchangeOfficeRepository
-import kz.edu.kbtu.rateradar.data.remote.RetrofitClient
 import kz.edu.kbtu.rateradar.domain.model.ExchangeOffice
 import kz.edu.kbtu.rateradar.domain.model.ExchangeRate
+import kz.edu.kbtu.rateradar.domain.repository.ExchangeOfficeRepository
+import kz.edu.kbtu.rateradar.domain.repository.ExchangeRateRepository
 import retrofit2.HttpException
 
 class RateRadarViewModel(
-    private val repository: ExchangeOfficeRepository,
-    private val apiService: ApiService,
+    private val officeRepository: ExchangeOfficeRepository,
+    private val rateRepository: ExchangeRateRepository,
 ) : ViewModel() {
-    private val _uiState = MutableStateFlow(RateRadarUiState(cities = repository.cities))
+    private val _uiState = MutableStateFlow(RateRadarUiState(cities = officeRepository.cities))
     val uiState: StateFlow<RateRadarUiState> = _uiState.asStateFlow()
 
     private var allOffices: List<ExchangeOffice> = emptyList()
@@ -44,7 +39,7 @@ class RateRadarViewModel(
     }
 
     fun onCitySelected(city: String) {
-        if (city !in repository.cities) return
+        if (city !in officeRepository.cities) return
         _uiState.update { state -> updatedState(state.copy(selectedCity = city)) }
     }
 
@@ -74,7 +69,7 @@ class RateRadarViewModel(
             }
 
             val rates = try {
-                loadRates()
+                rateRepository.getItems()
             } catch (exception: IOException) {
                 emptyList()
             } catch (exception: HttpException) {
@@ -101,8 +96,8 @@ class RateRadarViewModel(
         _uiState.update { it.copy(isLoading = true, error = null, httpErrorCode = null) }
         loadJob = viewModelScope.launch {
             try {
-                allOffices = repository.loadOffices()
-                val rates = loadRates()
+                allOffices = officeRepository.loadOffices()
+                val rates = rateRepository.getItems()
                 _uiState.update { state ->
                     updatedState(state.copy(exchangeRates = rates, isLoading = false, error = null))
                 }
@@ -115,12 +110,6 @@ class RateRadarViewModel(
                     it.copy(isLoading = false, error = R.string.error_server, httpErrorCode = exception.code())
                 }
             }
-        }
-    }
-
-    private suspend fun loadRates(): List<ExchangeRate> {
-        return apiService.getRates().map { rate ->
-            ExchangeRate(date = rate.date, base = rate.base, quote = rate.quote, rate = rate.rate)
         }
     }
 
@@ -144,16 +133,5 @@ class RateRadarViewModel(
     override fun onCleared() {
         Log.d("RateRadarViewModel", "onCleared instance=${System.identityHashCode(this)}")
         super.onCleared()
-    }
-
-    companion object {
-        val Factory: ViewModelProvider.Factory = viewModelFactory {
-            initializer {
-                RateRadarViewModel(
-                    ExchangeOfficeRepository(shouldFail = BuildConfig.SIMULATE_LOAD_ERROR),
-                    RetrofitClient.apiService,
-                )
-            }
-        }
     }
 }

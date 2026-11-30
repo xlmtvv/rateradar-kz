@@ -52,4 +52,20 @@
     <string name="error_network">Cannot connect. Check your internet connection and try again.</string>
     <string name="error_server">Server error (HTTP %1$d). Please try again.</string>
     <string name="retry">Retry</string>
+
+    <string name="sign_up">Sign up</string>
+    <string name="university_email">University email</string>
+    <string name="create_account">Create account</string>
+    <string name="sign_up_failed">Could not create the account. Check the email and password and try again.</string>
+    <string name="profile">Profile</string>
+    <string name="signed_in">Signed in</string>
+    <string name="sign_out">Sign out</string>
+    <string name="sign_in">Sign in</string>
+    <string name="switch_to_sign_in">Already have an account? Sign in</string>
+    <string name="switch_to_sign_up">Create a new account</string>
+    <string name="password">Password</string>
+    <string name="password_hint">Use at least 6 characters</string>
+    <string name="invalid_email">Enter a valid email address.</string>
+    <string name="sign_in_failed">Could not sign in. Check your email and password.</string>
+    <string name="email_in_use">This email is already registered. Choose Sign in.</string>
 </resources>

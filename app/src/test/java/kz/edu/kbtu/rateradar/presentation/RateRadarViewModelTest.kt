@@ -15,7 +15,8 @@ import kotlinx.coroutines.test.setMain
 import kz.edu.kbtu.rateradar.R
 import kz.edu.kbtu.rateradar.data.remote.ApiService
 import kz.edu.kbtu.rateradar.data.remote.ExchangeRateDto
-import kz.edu.kbtu.rateradar.data.repository.ExchangeOfficeRepository
+import kz.edu.kbtu.rateradar.data.repository.ExchangeOfficeRepositoryImpl
+import kz.edu.kbtu.rateradar.data.repository.ExchangeRateRepositoryImpl
 import kz.edu.kbtu.rateradar.domain.model.ExchangeRate
 import okhttp3.ResponseBody
 import org.junit.After
@@ -29,6 +30,7 @@ import retrofit2.Response
 class RateRadarViewModelTest {
     private val dispatcher = StandardTestDispatcher()
     private val apiService = FakeApiService()
+    private val rateRepository = ExchangeRateRepositoryImpl(apiService)
     private val expectedRates = listOf(ExchangeRate("2026-10-27", "USD", "KZT", 450.0))
 
     @Before
@@ -43,7 +45,7 @@ class RateRadarViewModelTest {
 
     @Test
     fun repositoryWaitsBeforeReturningTwelveUniqueOffices() = runTest(dispatcher) {
-        val request = async { ExchangeOfficeRepository().loadOffices() }
+        val request = async { ExchangeOfficeRepositoryImpl().loadOffices() }
         runCurrent()
         assertFalse(request.isCompleted)
         advanceTimeBy(999)
@@ -58,7 +60,7 @@ class RateRadarViewModelTest {
 
     @Test
     fun initialLoadChangesLoadingToContent() = runTest(dispatcher) {
-        val viewModel = RateRadarViewModel(ExchangeOfficeRepository(), apiService)
+        val viewModel = RateRadarViewModel(ExchangeOfficeRepositoryImpl(), rateRepository)
         assertTrue(viewModel.uiState.value.isLoading)
         advanceUntilIdle()
         assertFalse(viewModel.uiState.value.isLoading)
@@ -69,7 +71,7 @@ class RateRadarViewModelTest {
 
     @Test
     fun searchAndCityFilterWorkTogether() = runTest(dispatcher) {
-        val viewModel = RateRadarViewModel(ExchangeOfficeRepository(), apiService)
+        val viewModel = RateRadarViewModel(ExchangeOfficeRepositoryImpl(), rateRepository)
         advanceUntilIdle()
         viewModel.onSearchChange("  currency  ")
         viewModel.onCitySelected("Astana")
@@ -81,7 +83,7 @@ class RateRadarViewModelTest {
 
     @Test
     fun noMatchesProducesEmptyContentWithoutAnError() = runTest(dispatcher) {
-        val viewModel = RateRadarViewModel(ExchangeOfficeRepository(), apiService)
+        val viewModel = RateRadarViewModel(ExchangeOfficeRepositoryImpl(), rateRepository)
         advanceUntilIdle()
         viewModel.onCitySelected("Karaganda")
         assertTrue(viewModel.uiState.value.offices.isEmpty())
@@ -94,7 +96,7 @@ class RateRadarViewModelTest {
 
     @Test
     fun favoritesAndDetailsUseAllDataRatherThanFilteredItems() = runTest(dispatcher) {
-        val viewModel = RateRadarViewModel(ExchangeOfficeRepository(), apiService)
+        val viewModel = RateRadarViewModel(ExchangeOfficeRepositoryImpl(), rateRepository)
         advanceUntilIdle()
         viewModel.onFavoriteClick(1)
         viewModel.onCitySelected("Astana")
@@ -110,7 +112,7 @@ class RateRadarViewModelTest {
 
     @Test
     fun unknownFavoriteIdIsIgnoredAndUnknownDetailsIsEmpty() = runTest(dispatcher) {
-        val viewModel = RateRadarViewModel(ExchangeOfficeRepository(), apiService)
+        val viewModel = RateRadarViewModel(ExchangeOfficeRepositoryImpl(), rateRepository)
         advanceUntilIdle()
         viewModel.onFavoriteClick(999)
         viewModel.onOfficeSelected(999)
@@ -120,7 +122,7 @@ class RateRadarViewModelTest {
 
     @Test
     fun simulatedErrorCanBeRetriedWithoutLosingQueryOrCity() = runTest(dispatcher) {
-        val viewModel = RateRadarViewModel(ExchangeOfficeRepository(shouldFail = true), apiService)
+        val viewModel = RateRadarViewModel(ExchangeOfficeRepositoryImpl(shouldFail = true), rateRepository)
         viewModel.onSearchChange("Baiterek")
         viewModel.onCitySelected("Astana")
         advanceUntilIdle()
@@ -137,7 +139,7 @@ class RateRadarViewModelTest {
 
     @Test
     fun reloadKeepsFavoriteIdsAndSelectedDetails() = runTest(dispatcher) {
-        val viewModel = RateRadarViewModel(ExchangeOfficeRepository(), apiService)
+        val viewModel = RateRadarViewModel(ExchangeOfficeRepositoryImpl(), rateRepository)
         advanceUntilIdle()
         viewModel.onFavoriteClick(6)
         viewModel.onOfficeSelected(6)
@@ -152,7 +154,7 @@ class RateRadarViewModelTest {
     @Test
     fun networkFailureShowsMessageAndRetryLoadsRates() = runTest(dispatcher) {
         apiService.failure = IOException("Network unavailable")
-        val viewModel = RateRadarViewModel(ExchangeOfficeRepository(), apiService)
+        val viewModel = RateRadarViewModel(ExchangeOfficeRepositoryImpl(), rateRepository)
         advanceUntilIdle()
         assertFalse(viewModel.uiState.value.isLoading)
         assertEquals(R.string.error_network, viewModel.uiState.value.error)
@@ -174,7 +176,7 @@ class RateRadarViewModelTest {
         apiService.failure = HttpException(
             Response.error<List<ExchangeRateDto>>(503, ResponseBody.create(null, "Service unavailable")),
         )
-        val viewModel = RateRadarViewModel(ExchangeOfficeRepository(), apiService)
+        val viewModel = RateRadarViewModel(ExchangeOfficeRepositoryImpl(), rateRepository)
         advanceUntilIdle()
         assertFalse(viewModel.uiState.value.isLoading)
         assertEquals(R.string.error_server, viewModel.uiState.value.error)
@@ -191,7 +193,7 @@ class RateRadarViewModelTest {
 
     @Test
     fun rateReminderFiresOnceAfterTenSeconds() = runTest(dispatcher) {
-        val viewModel = RateRadarViewModel(ExchangeOfficeRepository(), apiService)
+        val viewModel = RateRadarViewModel(ExchangeOfficeRepositoryImpl(), rateRepository)
         var notifications = 0
 
         viewModel.startRateReminder { notifications++ }
@@ -211,7 +213,7 @@ class RateRadarViewModelTest {
 
     @Test
     fun canceledRateReminderDoesNotNotify() = runTest(dispatcher) {
-        val viewModel = RateRadarViewModel(ExchangeOfficeRepository(), apiService)
+        val viewModel = RateRadarViewModel(ExchangeOfficeRepositoryImpl(), rateRepository)
         var notifications = 0
 
         viewModel.startRateReminder { notifications++ }
@@ -226,7 +228,7 @@ class RateRadarViewModelTest {
 
     @Test
     fun rateReminderRetriesFailedRequestWithoutWaitingAgain() = runTest(dispatcher) {
-        val viewModel = RateRadarViewModel(ExchangeOfficeRepository(), apiService)
+        val viewModel = RateRadarViewModel(ExchangeOfficeRepositoryImpl(), rateRepository)
         advanceUntilIdle()
         apiService.responseDelay = 500
         apiService.failure = IOException("No connection")
