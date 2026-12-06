@@ -4,9 +4,9 @@ RateRadar backend.
 Downloads exchange offices and their buy/sell rates from kurs.kz
 and saves them as one JSON file: public/api/v1/offices.json
 
-GitHub Actions runs this script every hour and publishes the file to GitHub Pages,
+backend/publish.sh runs this script and publishes the file to the "data" branch,
 so the Android app can read it with Retrofit:
-https://xlmtvv.github.io/rateradar-kz/api/v1/offices.json
+https://raw.githubusercontent.com/xlmtvv/rateradar-kz/data/api/v1/offices.json
 
 Run locally:  python3 backend/update_offices.py
 """
