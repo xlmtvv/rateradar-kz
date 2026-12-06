@@ -1,4 +1,4 @@
-# AI usage - SIS3, SIS4, Practice 8, SIS5 Part 1 and localization
+# AI usage - SIS3 to SIS7 and the final project
 
 ## Tools and tasks
 
@@ -60,3 +60,17 @@ Verification covered matching resource keys and format arguments, ten ViewModel 
 ## Rate reminder practice
 
 Codex assisted with the 10-second rate reminder on Office Details, including permissions, cancellation, translations, and the notification. After reviewing the defense checklist, the start and cancel buttons were separated and a rate request with loading, error, and Retry was connected to the timer. The tests cover repeated starts, cancellation, and recovery after a failed request.
+
+## Final project
+
+Claude Code assisted with the final version:
+
+- reading the final requirements and planning which file covers each requirement;
+- the backend script that turns the kurs.kz page into one JSON file, based on the scraper from my earlier iOS project Tiynex;
+- the new layers: Room cache, DataStore settings, use cases, one ViewModel per screen, Koin modules, location and Firestore favorites with notes;
+- a design specification (colors, type, components) checked against the official Material 3 documentation, and the Compose screens built from it;
+- unit tests, the README and checks on a separate emulator.
+
+Firestore security rules were checked with the Firebase Local Emulator Suite: a user can read and write only `users/{own uid}/…`, other paths are denied.
+The README section "Trace one tap through all layers" is a study guide for the defense.
+
