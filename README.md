@@ -1,12 +1,20 @@
 # RateRadar KZ
 
-An Android app for browsing demo exchange offices in Kazakhstan. SIS4 refactored the three screens to MVVM with StateFlow. Practice 8 connects Office Details to the Frankfurter REST API for a real USD/KZT reference rate. Office records and buy/sell prices in the list and Favorites remain local demo data. There is no database.
+An Android app for browsing demo exchange offices in Kazakhstan. SIS4 refactored the three screens to MVVM with StateFlow. Practice 8 connects Office Details to the Frankfurter REST API for a real USD/KZT reference rate. The office catalog contains demo buy/sell prices. SIS7 saves each user’s favorite offices in Cloud Firestore.
+
+## SIS7 · Firebase
+
+Sign in with email and password or create an account. A saved session opens the office list directly. Sign out from Profile.
+
+Tap a heart to save an office. Open Favorites to pin or remove it. Each document at `users/{uid}/favorites/{officeId}` belongs to one signed-in user. Firestore sends live updates to all open lists. The deployed access rule is in [firestore.rules](firestore.rules).
+
+Koin supplies Firebase to the repositories. `LoginViewModel` manages the session and `FavoritesViewModel` manages the live list. The FCM service uses the existing rate reminder channel. The device token is saved at `users/{uid}.fcmToken`. Analytics records `favorite_added` with the office city, `favorite_pinned` with the new flag and screen views.
 
 ## Screens
 
 - **Exchange Offices:** twelve offices, search by name/city/address, city chips and favorite hearts.
 - **Office Details:** image, address, working hours and a real USD/KZT reference rate with its date and source, with an add/remove favorite button.
-- **Favorites:** the saved offices or an empty message. Search and city selection on the main screen do not hide favorites here.
+- **Favorites:** saved offices, pinned offices first, or an empty message. Search and city selection on the main screen do not hide favorites here.
 
 All three screens support loading, content, empty and error states. Every screen has four state previews, plus a dark content preview. The existing light/dark theme, spacing and reusable cards are kept.
 

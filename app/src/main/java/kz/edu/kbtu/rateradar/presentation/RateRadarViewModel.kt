@@ -16,7 +16,7 @@ import kz.edu.kbtu.rateradar.domain.model.ExchangeOffice
 import kz.edu.kbtu.rateradar.domain.model.ExchangeRate
 import kz.edu.kbtu.rateradar.domain.repository.ExchangeOfficeRepository
 import kz.edu.kbtu.rateradar.domain.repository.ExchangeRateRepository
-import retrofit2.HttpException
+import kz.edu.kbtu.rateradar.domain.repository.RateServerException
 
 class RateRadarViewModel(
     private val officeRepository: ExchangeOfficeRepository,
@@ -43,14 +43,6 @@ class RateRadarViewModel(
         _uiState.update { state -> updatedState(state.copy(selectedCity = city)) }
     }
 
-    fun onFavoriteClick(id: Int) {
-        if (allOffices.none { it.id == id }) return
-        _uiState.update { state ->
-            val ids = if (id in state.favoriteIds) state.favoriteIds - id else state.favoriteIds + id
-            updatedState(state.copy(favoriteIds = ids))
-        }
-    }
-
     fun onOfficeSelected(id: Int) {
         _uiState.update { state -> updatedState(state.copy(selectedOfficeId = id)) }
     }
@@ -72,7 +64,7 @@ class RateRadarViewModel(
                 rateRepository.getItems()
             } catch (exception: IOException) {
                 emptyList()
-            } catch (exception: HttpException) {
+            } catch (exception: RateServerException) {
                 emptyList()
             }
 
@@ -105,9 +97,9 @@ class RateRadarViewModel(
                 _uiState.update {
                     it.copy(isLoading = false, error = R.string.error_network)
                 }
-            } catch (exception: HttpException) {
+            } catch (exception: RateServerException) {
                 _uiState.update {
-                    it.copy(isLoading = false, error = R.string.error_server, httpErrorCode = exception.code())
+                    it.copy(isLoading = false, error = R.string.error_server, httpErrorCode = exception.statusCode)
                 }
             }
         }
@@ -125,7 +117,6 @@ class RateRadarViewModel(
         }
         return state.copy(
             offices = offices,
-            favoriteOffices = allOffices.filter { it.id in state.favoriteIds },
             selectedOffice = allOffices.find { it.id == state.selectedOfficeId },
         )
     }

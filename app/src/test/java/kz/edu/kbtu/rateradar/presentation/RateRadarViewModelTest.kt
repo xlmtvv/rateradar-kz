@@ -95,28 +95,20 @@ class RateRadarViewModelTest {
     }
 
     @Test
-    fun favoritesAndDetailsUseAllDataRatherThanFilteredItems() = runTest(dispatcher) {
+    fun detailsUseAllDataRatherThanFilteredItems() = runTest(dispatcher) {
         val viewModel = RateRadarViewModel(ExchangeOfficeRepositoryImpl(), rateRepository)
         advanceUntilIdle()
-        viewModel.onFavoriteClick(1)
         viewModel.onCitySelected("Astana")
         viewModel.onSearchChange("Khan")
         viewModel.onOfficeSelected(1)
-        assertEquals(setOf(1), viewModel.uiState.value.favoriteIds)
-        assertEquals(listOf(1), viewModel.uiState.value.favoriteOffices.map { it.id })
         assertEquals("Abay Exchange", viewModel.uiState.value.selectedOffice?.name)
-        viewModel.onFavoriteClick(1)
-        assertTrue(viewModel.uiState.value.favoriteIds.isEmpty())
-        assertTrue(viewModel.uiState.value.favoriteOffices.isEmpty())
     }
 
     @Test
-    fun unknownFavoriteIdIsIgnoredAndUnknownDetailsIsEmpty() = runTest(dispatcher) {
+    fun unknownDetailsIsEmpty() = runTest(dispatcher) {
         val viewModel = RateRadarViewModel(ExchangeOfficeRepositoryImpl(), rateRepository)
         advanceUntilIdle()
-        viewModel.onFavoriteClick(999)
         viewModel.onOfficeSelected(999)
-        assertTrue(viewModel.uiState.value.favoriteIds.isEmpty())
         assertNull(viewModel.uiState.value.selectedOffice)
     }
 
@@ -138,17 +130,14 @@ class RateRadarViewModelTest {
     }
 
     @Test
-    fun reloadKeepsFavoriteIdsAndSelectedDetails() = runTest(dispatcher) {
+    fun reloadKeepsSelectedDetails() = runTest(dispatcher) {
         val viewModel = RateRadarViewModel(ExchangeOfficeRepositoryImpl(), rateRepository)
         advanceUntilIdle()
-        viewModel.onFavoriteClick(6)
         viewModel.onOfficeSelected(6)
         viewModel.onRetry()
         viewModel.onRetry()
         advanceUntilIdle()
-        assertEquals(setOf(6), viewModel.uiState.value.favoriteIds)
         assertEquals(6, viewModel.uiState.value.selectedOffice?.id)
-        assertEquals(listOf(6), viewModel.uiState.value.favoriteOffices.map { it.id })
     }
 
     @Test

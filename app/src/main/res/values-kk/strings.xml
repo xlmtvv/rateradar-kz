@@ -51,19 +51,20 @@
     <string name="error_server">Сервер қатесі (HTTP %1$d). Қайталап көріңіз.</string>
     <string name="retry">Қайталау</string>
 
-    <string name="sign_up">Тіркелу</string>
-    <string name="university_email">Университеттің электрондық поштасы</string>
     <string name="create_account">Аккаунт жасау</string>
     <string name="sign_up_failed">Аккаунт жасау мүмкін болмады. Пошта мен құпиясөзді тексеріп, қайта көріңіз.</string>
     <string name="profile">Профиль</string>
     <string name="signed_in">Аккаунтқа кірдіңіз</string>
     <string name="sign_out">Аккаунттан шығу</string>
     <string name="sign_in">Кіру</string>
-    <string name="switch_to_sign_in">Аккаунтыңыз бар ма? Кіру</string>
-    <string name="switch_to_sign_up">Тіркелу</string>
     <string name="password">Құпиясөз</string>
     <string name="password_hint">Кемінде 6 таңба</string>
     <string name="invalid_email">Дұрыс электрондық пошта мекенжайын енгізіңіз.</string>
     <string name="sign_in_failed">Кіру мүмкін болмады. Пошта мен құпиясөзді тексеріңіз.</string>
     <string name="email_in_use">Бұл пошта бұрын тіркелген. «Кіру» батырмасын басыңыз.</string>
+    <string name="login_email">Электрондық пошта</string>
+    <string name="pin">Бекіту</string>
+    <string name="unpin">Бекітуді алу</string>
+    <string name="favorites_error">Таңдаулыларды жүктеу мүмкін болмады.</string>
+    <string name="favorite_write_error">Өзгерісті сақтау мүмкін болмады. Қайталап көріңіз.</string>
 </resources>

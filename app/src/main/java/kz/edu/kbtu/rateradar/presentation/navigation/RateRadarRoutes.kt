@@ -17,7 +17,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kz.edu.kbtu.rateradar.presentation.notifications.canShowRateReminder
 import kz.edu.kbtu.rateradar.presentation.notifications.showRateReminderNotification
 import kz.edu.kbtu.rateradar.presentation.screens.ExchangeOfficeListScreen
-import kz.edu.kbtu.rateradar.presentation.screens.FavoritesScreen
+import kz.edu.kbtu.rateradar.domain.model.ExchangeOffice
 import kz.edu.kbtu.rateradar.presentation.screens.OfficeDetailsScreen
 import kz.edu.kbtu.rateradar.presentation.RateRadarViewModel
 
@@ -27,17 +27,21 @@ fun ExchangeOfficeListRoute(
     onOfficeClick: (Int) -> Unit,
     onOpenFavorites: () -> Unit,
     onOpenProfile: () -> Unit,
+    favoriteIds: Set<Int>,
+    favoritesReady: Boolean,
+    onToggle: (ExchangeOffice) -> Unit,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     ExchangeOfficeListScreen(
-        uiState = uiState,
+        uiState = uiState.copy(favoriteIds = favoriteIds),
+        favoritesReady = favoritesReady,
         onSearchChange = viewModel::onSearchChange,
         onCitySelected = viewModel::onCitySelected,
         onOfficeClick = { id ->
             viewModel.onOfficeSelected(id)
             onOfficeClick(id)
         },
-        onFavoriteClick = viewModel::onFavoriteClick,
+        onFavoriteClick = { id -> uiState.offices.find { it.id == id }?.let(onToggle) },
         onOpenFavorites = onOpenFavorites,
         onOpenProfile = onOpenProfile,
         onRetry = viewModel::onRetry,
@@ -45,26 +49,11 @@ fun ExchangeOfficeListRoute(
 }
 
 @Composable
-fun FavoritesRoute(
-    viewModel: RateRadarViewModel,
-    onBackClick: () -> Unit,
-    onOfficeClick: (Int) -> Unit,
+fun OfficeDetailsRoute(
+    officeId: Int, viewModel: RateRadarViewModel, favoriteIds: Set<Int>,
+    favoritesReady: Boolean,
+    onToggle: (ExchangeOffice) -> Unit, onBackClick: () -> Unit,
 ) {
-    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    FavoritesScreen(
-        uiState = uiState,
-        onBackClick = onBackClick,
-        onOfficeClick = { id ->
-            viewModel.onOfficeSelected(id)
-            onOfficeClick(id)
-        },
-        onFavoriteClick = viewModel::onFavoriteClick,
-        onRetry = viewModel::onRetry,
-    )
-}
-
-@Composable
-fun OfficeDetailsRoute(officeId: Int, viewModel: RateRadarViewModel, onBackClick: () -> Unit) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val appContext = LocalContext.current.applicationContext
     var showNotificationError by rememberSaveable { mutableStateOf(false) }
@@ -86,9 +75,10 @@ fun OfficeDetailsRoute(officeId: Int, viewModel: RateRadarViewModel, onBackClick
         viewModel.onOfficeSelected(officeId)
     }
     OfficeDetailsScreen(
-        uiState = uiState,
+        uiState = uiState.copy(favoriteIds = favoriteIds),
+        favoritesReady = favoritesReady,
         onBackClick = onBackClick,
-        onFavoriteClick = viewModel::onFavoriteClick,
+        onFavoriteClick = { uiState.selectedOffice?.let(onToggle) },
         onRetry = viewModel::onRetry,
         showNotificationError = showNotificationError,
         onCancelRateReminder = viewModel::cancelRateReminder,

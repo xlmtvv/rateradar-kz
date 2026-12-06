@@ -33,6 +33,7 @@ fun OfficeCard(
     onClick: () -> Unit,
     onFavoriteClick: () -> Unit,
     modifier: Modifier = Modifier,
+    favoriteEnabled: Boolean = true,
 ) {
     Card(
         onClick = onClick,
@@ -66,7 +67,7 @@ fun OfficeCard(
                     RateBlock(label = stringResource(R.string.sell), rate = office.usdSell)
                 }
             }
-            IconButton(onClick = onFavoriteClick) {
+            IconButton(onClick = onFavoriteClick, enabled = favoriteEnabled) {
                 if (isFavorite) {
                     Icon(
                         imageVector = Icons.Filled.Favorite,

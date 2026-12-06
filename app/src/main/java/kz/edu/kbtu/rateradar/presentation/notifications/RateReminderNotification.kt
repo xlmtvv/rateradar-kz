@@ -30,12 +30,7 @@ internal fun canShowRateReminder(context: Context): Boolean {
     return true
 }
 
-internal fun showRateReminderNotification(context: Context, rate: ExchangeRate) {
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-        ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
-    ) return
-    if (!canShowRateReminder(context)) return
-
+internal fun createReminderChannel(context: Context) {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
         val manager = context.getSystemService(NotificationManager::class.java)
         val channel = NotificationChannel(
@@ -45,17 +40,29 @@ internal fun showRateReminderNotification(context: Context, rate: ExchangeRate) 
         )
         manager.createNotificationChannel(channel)
     }
+}
+
+internal fun showRateReminderNotification(context: Context, rate: ExchangeRate) {
+    showNotification(context, context.getString(R.string.rate_reminder_title),
+        context.getString(R.string.reference_rate_value, rate.base, rate.rate, rate.quote), NOTIFICATION_ID)
+}
+
+internal fun showNotification(context: Context, title: String, body: String, id: Int) {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+        ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+    ) return
+    if (!canShowRateReminder(context)) return
 
     val intent = Intent(context, MainActivity::class.java)
         .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
     val openApp = PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_IMMUTABLE)
     val notification = NotificationCompat.Builder(context, CHANNEL_ID)
         .setSmallIcon(R.drawable.ic_rate_reminder)
-        .setContentTitle(context.getString(R.string.rate_reminder_title))
-        .setContentText(context.getString(R.string.reference_rate_value, rate.base, rate.rate, rate.quote))
+        .setContentTitle(title)
+        .setContentText(body)
         .setContentIntent(openApp)
         .setAutoCancel(true)
         .build()
 
-    NotificationManagerCompat.from(context).notify(NOTIFICATION_ID, notification)
+    NotificationManagerCompat.from(context).notify(id, notification)
 }

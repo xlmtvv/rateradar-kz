@@ -2,7 +2,7 @@ plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
-    id("com.google.gms.google-services") version "4.4.4"
+    alias(libs.plugins.google.services)
 }
 
 android {
@@ -58,7 +58,12 @@ android {
 dependencies {
     val composeBom = platform("androidx.compose:compose-bom:2025.06.01")
 
-    implementation("com.google.firebase:firebase-auth:24.0.1")
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.auth)
+    implementation(libs.firebase.firestore)
+    implementation(libs.firebase.messaging)
+    implementation(libs.firebase.analytics)
+    implementation(libs.kotlinx.coroutines.play.services)
     implementation(composeBom)
     androidTestImplementation(composeBom)
 

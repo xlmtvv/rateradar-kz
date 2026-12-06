@@ -47,6 +47,7 @@ fun ExchangeOfficeListScreen(
     onOpenFavorites: () -> Unit,
     onRetry: () -> Unit,
     onOpenProfile: () -> Unit = {},
+    favoritesReady: Boolean = true,
 ) {
     Scaffold(
         topBar = {
@@ -109,6 +110,7 @@ fun ExchangeOfficeListScreen(
                     items(uiState.offices, key = { it.id }) { office ->
                         OfficeCard(
                             office = office,
+                            favoriteEnabled = favoritesReady,
                             isFavorite = office.id in uiState.favoriteIds,
                             onClick = { onOfficeClick(office.id) },
                             onFavoriteClick = { onFavoriteClick(office.id) },

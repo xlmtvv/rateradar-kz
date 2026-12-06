@@ -55,6 +55,7 @@ fun OfficeDetailsScreen(
     onRateReminderClick: () -> Unit = {},
     showNotificationError: Boolean = false,
     onCancelRateReminder: () -> Unit = {},
+    favoritesReady: Boolean = true,
 ) {
     val office = uiState.selectedOffice
     val isFavorite = office != null && office.id in uiState.favoriteIds
@@ -210,11 +211,11 @@ fun OfficeDetailsScreen(
                         .fillMaxWidth()
                         .heightIn(min = Sizes.minTouchTarget)
                     if (isFavorite) {
-                        OutlinedButton(onClick = { onFavoriteClick(office.id) }, modifier = buttonModifier) {
+                        OutlinedButton(onClick = { onFavoriteClick(office.id) }, enabled = favoritesReady, modifier = buttonModifier) {
                             Text(stringResource(R.string.remove_from_favorites))
                         }
                     } else {
-                        Button(onClick = { onFavoriteClick(office.id) }, modifier = buttonModifier) {
+                        Button(onClick = { onFavoriteClick(office.id) }, enabled = favoritesReady, modifier = buttonModifier) {
                             Text(stringResource(R.string.add_to_favorites))
                         }
                     }

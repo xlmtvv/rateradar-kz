@@ -11,7 +11,6 @@ internal object PreviewData {
     val content = RateRadarUiState(
         exchangeRates = listOf(ExchangeRate("2026-10-27", "USD", "KZT", 452.23)),
         offices = listOf(office, longOffice),
-        favoriteOffices = listOf(office),
         favoriteIds = setOf(1),
         cities = listOf("All", "Almaty", "Astana", "Shymkent", "Karaganda"),
         selectedOfficeId = office.id,
@@ -19,6 +18,6 @@ internal object PreviewData {
         isLoading = false,
     )
     val loading = content.copy(isLoading = true)
-    val empty = content.copy(offices = emptyList(), favoriteOffices = emptyList(), favoriteIds = emptySet(), selectedOfficeId = null, selectedOffice = null)
+    val empty = content.copy(offices = emptyList(), favoriteIds = emptySet(), selectedOfficeId = null, selectedOffice = null)
     val error = content.copy(error = R.string.error_network)
 }

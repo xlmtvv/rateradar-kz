@@ -10,7 +10,6 @@ enum class RateReminderStatus {
 data class RateRadarUiState(
     val exchangeRates: List<ExchangeRate> = emptyList(),
     val offices: List<ExchangeOffice> = emptyList(),
-    val favoriteOffices: List<ExchangeOffice> = emptyList(),
     val favoriteIds: Set<Int> = emptySet(),
     val searchQuery: String = "",
     val selectedCity: String = "All",
