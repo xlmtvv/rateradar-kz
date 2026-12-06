@@ -1,70 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Screen titles -->
-    <string name="title_offices">Валюта айырбастау орындары</string>
-    <string name="title_details">Айырбастау орны</string>
-    <string name="title_favorites">Таңдаулылар</string>
+    <string name="app_name">RateRadar</string>
 
-    <!-- Buttons and icons -->
-    <string name="open_favorites">Таңдаулыларды ашу</string>
-    <string name="back">Артқа</string>
-    <string name="add_to_favorites">Таңдаулыларға қосу</string>
-    <string name="remove_from_favorites">Таңдаулылардан алып тастау</string>
-
-    <!-- Rates -->
-    <string name="buy">USD сатып алу</string>
-    <string name="sell">USD сату</string>
-    <string name="rate_value">%1$.2f ₸</string>
-    <string name="city_and_time">%1$s · жаңартылған уақыты: %2$s</string>
-    <string name="reference_rate_title">Анықтамалық бағам</string>
-    <string name="reference_rate_value">1 %1$s = %2$.2f %3$s</string>
-    <string name="reference_rate_date">Бағам күні: %1$s</string>
-    <string name="reference_rate_source">Дереккөз: Frankfurter. Әр айырбастау орны сатып алу және сату бағасын өзі белгілейді.</string>
-
-    <!-- Rate reminder -->
-    <string name="rate_reminder_start">10 секундтан кейін еске салу</string>
-    <string name="rate_reminder_cancel">Еске салудан бас тарту</string>
-    <string name="rate_reminder_scheduled">Бағамды 10 секундтан кейін тексереміз. Басты экранға шыға аласыз.</string>
-    <string name="rate_reminder_loading">Бағам жаңартылуда…</string>
-    <string name="rate_reminder_error">Бағам жаңартылмады. Интернет байланысын тексеріп, қайталап көріңіз.</string>
-    <string name="rate_reminder_permission_error">Хабарландырулар өшірулі. Еске салу үшін оларға баптаулардан рұқсат беріңіз.</string>
-    <string name="rate_reminder_channel">Бағам туралы еске салулар</string>
-    <string name="rate_reminder_title">USD/KZT бағамын тексеріңіз</string>
-
-    <!-- Details -->
-    <string name="office_image_description">%1$s айырбастау орнының иллюстрациясы</string>
-    <string name="label_city">Қала: %1$s</string>
-    <string name="label_address">Мекенжай: %1$s</string>
-    <string name="label_hours">Жұмыс уақыты: %1$s</string>
-
-    <!-- Empty states -->
-    <string name="empty_favorites_title">Таңдаулылар әзірге бос</string>
-    <string name="empty_favorites_message">Сақтау үшін айырбастау орнындағы жүрек белгісін басыңыз.</string>
-    <string name="empty_city_title">Ештеңе табылмады</string>
-    <string name="empty_city_message">Іздеу сұрауы мен қалаға сәйкес айырбастау орны табылмады. Сұрауды немесе қаланы өзгертіңіз.</string>
-    <string name="office_not_found_title">Айырбастау орны табылмады</string>
-    <string name="office_not_found_message">Мұндай айырбастау орны жоқ.</string>
-    <string name="search_offices">Айырбастау орнын іздеу</string>
-    <string name="all_cities">Барлығы</string>
-    <string name="loading_offices">Деректер жүктелуде…</string>
-    <string name="load_error_title">Деректерді жүктеу мүмкін болмады</string>
-    <string name="error_network">Қосылу мүмкін болмады. Интернетті тексеріп, қайталап көріңіз.</string>
-    <string name="error_server">Сервер қатесі (HTTP %1$d). Қайталап көріңіз.</string>
-    <string name="retry">Қайталау</string>
-
-    <string name="create_account">Аккаунт жасау</string>
-    <string name="sign_up_failed">Аккаунт жасау мүмкін болмады. Пошта мен құпиясөзді тексеріп, қайта көріңіз.</string>
-    <string name="profile">Профиль</string>
-    <string name="signed_in">Аккаунтқа кірдіңіз</string>
-    <string name="sign_out">Аккаунттан шығу</string>
+    <!-- Auth -->
+    <string name="auth_subtitle">Қазақстан бойынша валюта бағамдарын салыстырыңыз</string>
     <string name="sign_in">Кіру</string>
+    <string name="create_account">Тіркелу</string>
+    <string name="email">Электрондық пошта</string>
     <string name="password">Құпиясөз</string>
-    <string name="password_hint">Кемінде 6 таңба</string>
-    <string name="invalid_email">Дұрыс электрондық пошта мекенжайын енгізіңіз.</string>
-    <string name="sign_in_failed">Кіру мүмкін болмады. Пошта мен құпиясөзді тексеріңіз.</string>
-    <string name="email_in_use">Бұл пошта бұрын тіркелген. «Кіру» батырмасын басыңыз.</string>
-    <string name="login_email">Электрондық пошта</string>
-    <string name="pin">Бекіту</string>
-    <string name="unpin">Бекітуді алу</string>
-    <string name="favorites_error">Таңдаулыларды жүктеу мүмкін болмады.</string>
-    <string name="favorite_write_error">Өзгерісті сақтау мүмкін болмады. Қайталап көріңіз.</string>
+    <string name="show_password">Құпиясөзді көрсету</string>
+    <string name="hide_password">Құпиясөзді жасыру</string>
+    <string name="error_email_empty">Электрондық поштаны енгізіңіз</string>
+    <string name="error_email_invalid">Электрондық пошта мекенжайын дұрыс енгізіңіз</string>
+    <string name="error_password_empty">Құпиясөзді енгізіңіз</string>
+    <string name="error_password_short">Құпиясөз кемінде 6 таңбадан тұруы керек</string>
+    <string name="error_wrong_credentials">Электрондық пошта немесе құпиясөз қате</string>
+    <string name="error_email_in_use">Бұл электрондық пошта тіркелген. «Кіру» батырмасын таңдаңыз.</string>
+    <string name="error_no_connection">Интернет байланысы жоқ. Байланысты тексеріп, қайталап көріңіз.</string>
+    <string name="error_unknown">Бірдеңе дұрыс болмады. Қайталап көріңіз.</string>
+
+    <!-- Navigation -->
+    <string name="tab_offices">Айырбастау</string>
+    <string name="tab_favorites">Таңдаулылар</string>
+    <string name="tab_profile">Профиль</string>
+    <string name="title_favorites">Таңдаулылар</string>
+    <string name="title_profile">Профиль</string>
+    <string name="title_office">Айырбастау орны</string>
+    <string name="back">Артқа</string>
+
+    <!-- Cities -->
+    <string name="city_almaty">Алматы</string>
+    <string name="city_astana">Астана</string>
+    <string name="city_shymkent">Шымкент</string>
+    <string name="city_pavlodar">Павлодар</string>
+    <string name="change_city">Қала: %1$s. Қаланы ауыстыру</string>
+
+    <!-- Currencies -->
+    <string name="currency_usd">АҚШ доллары</string>
+    <string name="currency_eur">Еуро</string>
+    <string name="currency_rub">Ресей рублі</string>
+    <string name="currency_cny">Қытай юані</string>
+    <string name="currency_gbp">Британ фунты</string>
+    <string name="currency_kgs">Қырғыз сомы</string>
+
+    <!-- Offices -->
+    <string name="refresh_rates">Бағамдарды жаңарту</string>
+    <string name="search_hint">Атауы немесе мекенжайы бойынша іздеу</string>
+    <string name="clear_search">Іздеуді тазалау</string>
+    <string name="sort_best_buy">Ең тиімді сатып алу бағамы</string>
+    <string name="sort_best_sell">Ең тиімді сату бағамы</string>
+    <string name="sort_nearest">Ең жақын</string>
+    <string name="sort_by">Сұрыптау: %1$s</string>
+    <string name="buy">Сатып алу</string>
+    <string name="sell">Сату</string>
+    <string name="rate_value">%1$.2f ₸</string>
+    <string name="rate_description">%1$s, сатып алу %2$s, сату %3$s</string>
+    <string name="distance_meters">%1$d м</string>
+    <string name="distance_kilometers">%1$.1f км</string>
+    <string name="add_to_favorites">%1$s таңдаулыларға қосу</string>
+    <string name="remove_from_favorites">%1$s таңдаулылардан алып тастау</string>
+    <string name="offices_empty_title">Айырбастау орындары табылмады</string>
+    <string name="offices_empty_text">Басқа атауды немесе валютаны таңдап көріңіз.</string>
+    <string name="offices_error_title">Айырбастау орындары жүктелмеді</string>
+    <string name="error_check_connection">Байланысты тексеріп, қайталап көріңіз.</string>
+    <string name="retry">Қайталау</string>
+    <string name="offline_message">Байланыс жоқ, сақталған бағамдар көрсетілген</string>
+    <string name="location_off_title">Геолокация өшірулі</string>
+    <string name="location_off_text">Айырбастау орындарын қашықтық бойынша сұрыптау үшін геолокацияға рұқсат беріңіз. Әзірге олар ең тиімді бағам бойынша сұрыпталған.</string>
+    <string name="allow">Рұқсат беру</string>
+    <string name="open_settings">Баптауларды ашу</string>
+    <string name="close">Жабу</string>
+
+    <!-- Office details -->
+    <string name="call">Қоңырау шалу</string>
+    <string name="open_in_maps">Картадан ашу</string>
+    <string name="no_app_found">Мұны ашатын қолданба табылмады</string>
+    <string name="working_hours_unknown">Жұмыс уақыты көрсетілмеген</string>
+    <string name="updated_ago">Жаңартылды: %1$s</string>
+    <string name="rates">Бағамдар</string>
+    <string name="currency">Валюта</string>
+    <string name="your_note">Сіздің жазбаңыз</string>
+    <string name="note_hint">Жазбаны «Таңдаулылар» бөлімінде қосыңыз</string>
+    <string name="office_error_title">Айырбастау орны жүктелмеді</string>
+    <string name="office_not_found_title">Айырбастау орны табылмады</string>
+    <string name="office_not_found_text">Бұл айырбастау орны енді тізімде жоқ.</string>
+
+    <!-- Favorites -->
+    <string name="favorite_added">Таңдаулыларға қосылды</string>
+    <string name="favorite_removed">Таңдаулылардан алынды</string>
+    <string name="favorite_error">Өзгеріс сақталмады. Қайталап көріңіз.</string>
+    <string name="undo">Болдырмау</string>
+    <string name="favorites_empty_title">Таңдаулылар әзірге бос</string>
+    <string name="favorites_empty_text">Айырбастау орнын осында сақтау үшін жүрекшені басыңыз.</string>
+    <string name="favorites_error_title">Таңдаулылар жүктелмеді</string>
+    <string name="edit_note">Жазбаны өзгерту</string>
+    <string name="note">Жазба</string>
+    <string name="note_dialog_title">Жазба: %1$s</string>
+    <string name="note_counter">%1$d/%2$d</string>
+    <string name="note_too_long">Жазба тым ұзын</string>
+    <string name="save">Сақтау</string>
+    <string name="cancel">Бас тарту</string>
+    <string name="note_saved">Жазба сақталды</string>
+    <string name="note_error">Жазба сақталмады. Қайталап көріңіз.</string>
+
+    <!-- Profile -->
+    <string name="signed_in">Аккаунтқа кірдіңіз</string>
+    <string name="theme">Тақырып</string>
+    <string name="theme_system">Жүйелік</string>
+    <string name="theme_light">Ашық</string>
+    <string name="theme_dark">Қараңғы</string>
+    <string name="notifications">Хабарландырулар</string>
+    <string name="notifications_summary">Валюта бағамы туралы жаңалықтар</string>
+    <string name="notifications_on">Қосулы</string>
+    <string name="sign_out">Шығу</string>
+    <string name="notification_channel_name">Бағам жаңалықтары</string>
+
+    <plurals name="offices_count">
+        <item quantity="one">%1$d айырбастау орны</item>
+        <item quantity="other">%1$d айырбастау орны</item>
+    </plurals>
 </resources>

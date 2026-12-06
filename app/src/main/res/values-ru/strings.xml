@@ -1,70 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Screen titles -->
-    <string name="title_offices">Обменные пункты</string>
-    <string name="title_details">Об обменнике</string>
-    <string name="title_favorites">Избранное</string>
+    <string name="app_name">RateRadar</string>
 
-    <!-- Buttons and icons -->
-    <string name="open_favorites">Открыть избранное</string>
-    <string name="back">Назад</string>
-    <string name="add_to_favorites">Добавить в избранное</string>
-    <string name="remove_from_favorites">Удалить из избранного</string>
-
-    <!-- Rates -->
-    <string name="buy">Покупка USD</string>
-    <string name="sell">Продажа USD</string>
-    <string name="rate_value">%1$.2f ₸</string>
-    <string name="city_and_time">%1$s · обновлено в %2$s</string>
-    <string name="reference_rate_title">Справочный курс</string>
-    <string name="reference_rate_value">1 %1$s = %2$.2f %3$s</string>
-    <string name="reference_rate_date">Дата курса: %1$s</string>
-    <string name="reference_rate_source">Источник: Frankfurter. У каждого обменника свои курсы покупки и продажи.</string>
-
-    <!-- Rate reminder -->
-    <string name="rate_reminder_start">Напомнить через 10 секунд</string>
-    <string name="rate_reminder_cancel">Отменить напоминание</string>
-    <string name="rate_reminder_scheduled">Проверим курс через 10 секунд. Приложение можно свернуть.</string>
-    <string name="rate_reminder_loading">Обновляем курс…</string>
-    <string name="rate_reminder_error">Не удалось обновить курс. Проверьте подключение и повторите попытку.</string>
-    <string name="rate_reminder_permission_error">Уведомления выключены. Разрешите их в настройках, чтобы поставить напоминание.</string>
-    <string name="rate_reminder_channel">Напоминания о курсе</string>
-    <string name="rate_reminder_title">Проверьте курс USD/KZT</string>
-
-    <!-- Details -->
-    <string name="office_image_description">Иллюстрация обменного пункта %1$s</string>
-    <string name="label_city">Город: %1$s</string>
-    <string name="label_address">Адрес: %1$s</string>
-    <string name="label_hours">Время работы: %1$s</string>
-
-    <!-- Empty states -->
-    <string name="empty_favorites_title">В избранном пока пусто</string>
-    <string name="empty_favorites_message">Нажмите на сердечко у обменника, чтобы добавить его сюда.</string>
-    <string name="empty_city_title">Ничего не найдено</string>
-    <string name="empty_city_message">По вашему запросу и городу обменники не найдены. Измените запрос или город.</string>
-    <string name="office_not_found_title">Обменник не найден</string>
-    <string name="office_not_found_message">Такого обменного пункта нет.</string>
-    <string name="search_offices">Поиск обменников</string>
-    <string name="all_cities">Все</string>
-    <string name="loading_offices">Загрузка данных…</string>
-    <string name="load_error_title">Не удалось загрузить данные</string>
-    <string name="error_network">Не удалось подключиться. Проверьте интернет и повторите попытку.</string>
-    <string name="error_server">Ошибка сервера (HTTP %1$d). Повторите попытку.</string>
-    <string name="retry">Повторить</string>
-
-    <string name="create_account">Создать аккаунт</string>
-    <string name="sign_up_failed">Не удалось создать аккаунт. Проверьте почту и пароль и попробуйте ещё раз.</string>
-    <string name="profile">Профиль</string>
-    <string name="signed_in">Вы вошли в аккаунт</string>
-    <string name="sign_out">Выйти из аккаунта</string>
+    <!-- Auth -->
+    <string name="auth_subtitle">Сравнивайте курсы валют по всему Казахстану</string>
     <string name="sign_in">Войти</string>
+    <string name="create_account">Регистрация</string>
+    <string name="email">Электронная почта</string>
     <string name="password">Пароль</string>
-    <string name="password_hint">Минимум 6 символов</string>
-    <string name="invalid_email">Введите корректный адрес почты.</string>
-    <string name="sign_in_failed">Не удалось войти. Проверьте почту и пароль.</string>
-    <string name="email_in_use">Эта почта уже зарегистрирована. Нажмите «Войти».</string>
-    <string name="login_email">Электронная почта</string>
-    <string name="pin">Закрепить</string>
-    <string name="unpin">Открепить</string>
-    <string name="favorites_error">Не удалось загрузить избранное.</string>
-    <string name="favorite_write_error">Не удалось сохранить изменение. Попробуйте ещё раз.</string>
+    <string name="show_password">Показать пароль</string>
+    <string name="hide_password">Скрыть пароль</string>
+    <string name="error_email_empty">Введите электронную почту</string>
+    <string name="error_email_invalid">Введите правильный адрес почты</string>
+    <string name="error_password_empty">Введите пароль</string>
+    <string name="error_password_short">Пароль должен быть не короче 6 символов</string>
+    <string name="error_wrong_credentials">Неверная почта или пароль</string>
+    <string name="error_email_in_use">Эта почта уже зарегистрирована. Выберите «Войти».</string>
+    <string name="error_no_connection">Нет подключения к интернету. Проверьте его и попробуйте снова.</string>
+    <string name="error_unknown">Что-то пошло не так. Попробуйте снова.</string>
+
+    <!-- Navigation -->
+    <string name="tab_offices">Обменники</string>
+    <string name="tab_favorites">Избранное</string>
+    <string name="tab_profile">Профиль</string>
+    <string name="title_favorites">Избранное</string>
+    <string name="title_profile">Профиль</string>
+    <string name="title_office">Обменник</string>
+    <string name="back">Назад</string>
+
+    <!-- Cities -->
+    <string name="city_almaty">Алматы</string>
+    <string name="city_astana">Астана</string>
+    <string name="city_shymkent">Шымкент</string>
+    <string name="city_pavlodar">Павлодар</string>
+    <string name="change_city">Город: %1$s. Сменить город</string>
+
+    <!-- Currencies -->
+    <string name="currency_usd">Доллар США</string>
+    <string name="currency_eur">Евро</string>
+    <string name="currency_rub">Российский рубль</string>
+    <string name="currency_cny">Китайский юань</string>
+    <string name="currency_gbp">Британский фунт</string>
+    <string name="currency_kgs">Киргизский сом</string>
+
+    <!-- Offices -->
+    <string name="refresh_rates">Обновить курсы</string>
+    <string name="search_hint">Поиск по названию или адресу</string>
+    <string name="clear_search">Очистить поиск</string>
+    <string name="sort_best_buy">Лучший курс покупки</string>
+    <string name="sort_best_sell">Лучший курс продажи</string>
+    <string name="sort_nearest">Ближайшие</string>
+    <string name="sort_by">Сортировка: %1$s</string>
+    <string name="buy">Покупка</string>
+    <string name="sell">Продажа</string>
+    <string name="rate_value">%1$.2f ₸</string>
+    <string name="rate_description">%1$s, покупка %2$s, продажа %3$s</string>
+    <string name="distance_meters">%1$d м</string>
+    <string name="distance_kilometers">%1$.1f км</string>
+    <string name="add_to_favorites">Добавить %1$s в избранное</string>
+    <string name="remove_from_favorites">Удалить %1$s из избранного</string>
+    <string name="offices_empty_title">Обменники не найдены</string>
+    <string name="offices_empty_text">Попробуйте другое название или валюту.</string>
+    <string name="offices_error_title">Не удалось загрузить обменники</string>
+    <string name="error_check_connection">Проверьте подключение и попробуйте снова.</string>
+    <string name="retry">Повторить</string>
+    <string name="offline_message">Нет связи, показаны сохранённые курсы</string>
+    <string name="location_off_title">Геолокация выключена</string>
+    <string name="location_off_text">Разрешите доступ к геолокации, чтобы сортировать обменники по расстоянию. Пока они отсортированы по лучшему курсу.</string>
+    <string name="allow">Разрешить</string>
+    <string name="open_settings">Открыть настройки</string>
+    <string name="close">Закрыть</string>
+
+    <!-- Office details -->
+    <string name="call">Позвонить</string>
+    <string name="open_in_maps">Открыть на карте</string>
+    <string name="no_app_found">Нет приложения, которое может это открыть</string>
+    <string name="working_hours_unknown">Время работы не указано</string>
+    <string name="updated_ago">Обновлено %1$s</string>
+    <string name="rates">Курсы</string>
+    <string name="currency">Валюта</string>
+    <string name="your_note">Ваша заметка</string>
+    <string name="note_hint">Добавьте заметку во вкладке «Избранное»</string>
+    <string name="office_error_title">Не удалось загрузить обменник</string>
+    <string name="office_not_found_title">Обменник не найден</string>
+    <string name="office_not_found_text">Этого обменника больше нет в списке.</string>
+
+    <!-- Favorites -->
+    <string name="favorite_added">Добавлено в избранное</string>
+    <string name="favorite_removed">Удалено из избранного</string>
+    <string name="favorite_error">Не удалось сохранить изменение. Попробуйте снова.</string>
+    <string name="undo">Отменить</string>
+    <string name="favorites_empty_title">В избранном пока пусто</string>
+    <string name="favorites_empty_text">Нажмите на сердечко у обменника, чтобы сохранить его здесь.</string>
+    <string name="favorites_error_title">Не удалось загрузить избранное</string>
+    <string name="edit_note">Изменить заметку</string>
+    <string name="note">Заметка</string>
+    <string name="note_dialog_title">Заметка: %1$s</string>
+    <string name="note_counter">%1$d/%2$d</string>
+    <string name="note_too_long">Заметка слишком длинная</string>
+    <string name="save">Сохранить</string>
+    <string name="cancel">Отмена</string>
+    <string name="note_saved">Заметка сохранена</string>
+    <string name="note_error">Не удалось сохранить заметку. Попробуйте снова.</string>
+
+    <!-- Profile -->
+    <string name="signed_in">Вы вошли в аккаунт</string>
+    <string name="theme">Тема</string>
+    <string name="theme_system">Системная</string>
+    <string name="theme_light">Светлая</string>
+    <string name="theme_dark">Тёмная</string>
+    <string name="notifications">Уведомления</string>
+    <string name="notifications_summary">Новости о курсах валют</string>
+    <string name="notifications_on">Включены</string>
+    <string name="sign_out">Выйти</string>
+    <string name="notification_channel_name">Новости курсов</string>
+
+    <plurals name="offices_count">
+        <item quantity="one">%1$d обменник</item>
+        <item quantity="few">%1$d обменника</item>
+        <item quantity="many">%1$d обменников</item>
+        <item quantity="other">%1$d обменника</item>
+    </plurals>
 </resources>

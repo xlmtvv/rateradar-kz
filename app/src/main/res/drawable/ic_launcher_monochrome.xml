@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A minimal radar: ring, sweep, center dot and one blip (the best office found). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M54,28A26,26 0,1 1,54,80A26,26 0,1 1,54,28Z M54,33A21,21 0,1 0,54,75A21,21 0,1 0,54,33Z" />
+    <path
+        android:fillAlpha="0.55"
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,54L54,37A17,17 0,0 1,68.72,45.5Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,50A4,4 0,1 1,54,58A4,4 0,1 1,54,50Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M66,58.5A3.5,3.5 0,1 1,66,65.5A3.5,3.5 0,1 1,66,58.5Z" />
+</vector>
