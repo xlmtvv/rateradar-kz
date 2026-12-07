@@ -21,6 +21,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kz.edu.kbtu.rateradar.R
 import kz.edu.kbtu.rateradar.domain.model.SortOrder
@@ -41,8 +43,18 @@ fun OfficesRoute(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     // The search text belongs to the screen; the ViewModel only receives it.
     var query by rememberSaveable { mutableStateOf("") }
+    // If Android closed the app in the background, the text comes back from rememberSaveable,
+    // but the ViewModel is new and empty, so it gets the restored text again.
+    LaunchedEffect(Unit) { viewModel.onQueryChange(query) }
     val snackbarHostState = remember { SnackbarHostState() }
     val context = LocalContext.current
+
+    // Back from the location settings: if the explanation is still shown, try to get the location again.
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        if (state.showLocationRationale && context.hasLocationPermission()) {
+            viewModel.onSortOrderSelected(SortOrder.NEAREST)
+        }
+    }
 
     // The user may allow only the approximate location, which is enough for "Nearest".
     val locationPermissionLauncher = rememberLauncherForActivityResult(
@@ -83,7 +95,14 @@ fun OfficesRoute(
         onRefresh = viewModel::refresh,
         onOfficeClick = onOfficeClick,
         onFavoriteClick = viewModel::onFavoriteClick,
-        onAllowLocationClick = { locationPermissionLauncher.launch(LOCATION_PERMISSIONS) },
+        onAllowLocationClick = {
+            // The permission can be granted while the location itself is turned off on the phone.
+            if (context.hasLocationPermission()) {
+                context.startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))
+            } else {
+                locationPermissionLauncher.launch(LOCATION_PERMISSIONS)
+            }
+        },
         onOpenSettingsClick = { context.startActivity(appSettingsIntent(context)) },
         onLocationRationaleDismiss = viewModel::onLocationRationaleDismissed,
     )

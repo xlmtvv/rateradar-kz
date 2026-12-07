@@ -61,6 +61,15 @@ class GetOfficesUseCaseTest {
     }
 
     @Test
+    fun nearestWithoutLocationSortsByBestSellRate() = runTest {
+        val getOffices = GetOfficesUseCase(FakeOfficeRepository(cachedOffices = listOf(generous, cheap)))
+
+        val result = getOffices(filter(SortOrder.NEAREST, location = null)).first()
+
+        assertEquals(listOf("1", "2"), result.map { it.office.id })
+    }
+
+    @Test
     fun searchMatchesNameIgnoringCase() = runTest {
         val result = getOffices(filter(SortOrder.BEST_BUY, query = "  generous ")).first()
 

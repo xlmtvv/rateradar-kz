@@ -23,6 +23,7 @@ object Sizes {
     val buttonProgressStroke = 2.dp
     val tableHeaderHeight = 40.dp
     val tableRowHeight = 56.dp
+    val rateColumnWidth = 88.dp
 
     /** Content is not wider than this in landscape and on tablets. */
     val contentMaxWidth = 600.dp

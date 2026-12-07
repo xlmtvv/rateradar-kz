@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
@@ -31,10 +32,10 @@ import kz.edu.kbtu.rateradar.presentation.theme.RateTextStyleSmall
 import kz.edu.kbtu.rateradar.presentation.theme.Sizes
 import kz.edu.kbtu.rateradar.presentation.theme.Spacing
 
-private const val CURRENCY_WEIGHT = 1.4f
-private const val RATE_WEIGHT = 1f
-
-/** All rates of one office. The row of [selectedCurrency] has a slightly darker background. */
+/**
+ * All rates of one office. The row of [selectedCurrency] has a slightly darker background.
+ * Rate columns never wrap, so with a large system font the currency name moves to a new line instead of "₸".
+ */
 @Composable
 fun RatesTable(
     rates: List<CurrencyRate>,
@@ -59,9 +60,9 @@ private fun HeaderRow() {
             .padding(horizontal = Spacing.lg),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        HeaderText(stringResource(R.string.currency), TextAlign.Start, Modifier.weight(CURRENCY_WEIGHT))
-        HeaderText(stringResource(R.string.buy), TextAlign.End, Modifier.weight(RATE_WEIGHT))
-        HeaderText(stringResource(R.string.sell), TextAlign.End, Modifier.weight(RATE_WEIGHT))
+        HeaderText(stringResource(R.string.currency), TextAlign.Start, Modifier.weight(1f))
+        HeaderText(stringResource(R.string.buy), TextAlign.End, RateColumnModifier)
+        HeaderText(stringResource(R.string.sell), TextAlign.End, RateColumnModifier)
     }
 }
 
@@ -93,7 +94,7 @@ private fun RateRow(rate: CurrencyRate, isSelected: Boolean) {
             .clearAndSetSemantics { contentDescription = description },
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Column(modifier = Modifier.weight(CURRENCY_WEIGHT)) {
+        Column(modifier = Modifier.weight(1f)) {
             Text(text = code, style = MaterialTheme.typography.titleMedium)
             Text(
                 text = stringResource(rate.currency.nameRes()),
@@ -101,10 +102,26 @@ private fun RateRow(rate: CurrencyRate, isSelected: Boolean) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        Text(text = buy, style = RateTextStyleSmall, textAlign = TextAlign.End, modifier = Modifier.weight(RATE_WEIGHT))
-        Text(text = sell, style = RateTextStyleSmall, textAlign = TextAlign.End, modifier = Modifier.weight(RATE_WEIGHT))
+        RateText(buy)
+        RateText(sell)
     }
 }
+
+@Composable
+private fun RateText(text: String) {
+    Text(
+        text = text,
+        style = RateTextStyleSmall,
+        textAlign = TextAlign.End,
+        maxLines = 1,
+        modifier = RateColumnModifier,
+    )
+}
+
+// The same width in the header and in the rows keeps the columns aligned; the start padding keeps them apart.
+private val RateColumnModifier = Modifier
+    .padding(start = Spacing.sm)
+    .widthIn(min = Sizes.rateColumnWidth)
 
 @Preview
 @Composable

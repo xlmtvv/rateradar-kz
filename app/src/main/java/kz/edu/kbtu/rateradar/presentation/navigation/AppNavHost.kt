@@ -2,6 +2,8 @@ package kz.edu.kbtu.rateradar.presentation.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.Lifecycle
+import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -34,11 +36,11 @@ fun AppNavHost(
                 },
             )
         }
-        composable(Routes.OFFICES) {
-            OfficesRoute(onOfficeClick = { officeId -> navController.navigate(Routes.officeDetails(officeId)) })
+        composable(Routes.OFFICES) { entry ->
+            OfficesRoute(onOfficeClick = { officeId -> navController.openOffice(from = entry, officeId) })
         }
-        composable(Routes.FAVORITES) {
-            FavoritesRoute(onFavoriteClick = { officeId -> navController.navigate(Routes.officeDetails(officeId)) })
+        composable(Routes.FAVORITES) { entry ->
+            FavoritesRoute(onFavoriteClick = { officeId -> navController.openOffice(from = entry, officeId) })
         }
         composable(Routes.PROFILE) {
             ProfileRoute(
@@ -59,7 +61,7 @@ fun AppNavHost(
         ) { backStackEntry ->
             OfficeDetailsRoute(
                 officeId = backStackEntry.arguments?.getString(Routes.OFFICE_ID).orEmpty(),
-                onBack = { navController.popBackStack() },
+                onBack = { if (backStackEntry.isResumed()) navController.popBackStack() },
             )
         }
     }
@@ -72,4 +74,14 @@ fun NavHostController.navigateToTab(destination: TopLevelDestination) {
         launchSingleTop = true
         restoreState = true
     }
+}
+
+/**
+ * A screen that is already leaving is no longer RESUMED, so its clicks are ignored.
+ * Without this check a quick double tap on Back pops two screens and leaves an empty screen.
+ */
+private fun NavBackStackEntry.isResumed(): Boolean = lifecycle.currentState == Lifecycle.State.RESUMED
+
+private fun NavHostController.openOffice(from: NavBackStackEntry, officeId: String) {
+    if (from.isResumed()) navigate(Routes.officeDetails(officeId))
 }

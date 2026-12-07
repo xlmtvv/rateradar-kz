@@ -31,9 +31,7 @@ fun NoteDialog(
 ) {
     val maxLength = UpdateFavoriteNoteUseCase.MAX_LENGTH
     val isTooLong = note.length > maxLength
-    // The keyboard opens right away, so the user can start typing.
     val focusRequester = remember { FocusRequester() }
-    LaunchedEffect(Unit) { focusRequester.requestFocus() }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -63,6 +61,9 @@ fun NoteDialog(
                     .fillMaxWidth()
                     .focusRequester(focusRequester),
             )
+            // The keyboard opens right away, so the user can start typing. The request stays next to the field:
+            // the dialog has its own window, and after a rotation the field must be on screen before it takes focus.
+            LaunchedEffect(Unit) { focusRequester.requestFocus() }
         },
         confirmButton = {
             TextButton(onClick = onSave, enabled = !isTooLong) {

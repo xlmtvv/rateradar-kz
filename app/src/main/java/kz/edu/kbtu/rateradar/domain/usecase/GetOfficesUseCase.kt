@@ -30,6 +30,7 @@ class GetOfficesUseCase(private val officeRepository: OfficeRepository) {
     private fun comparatorFor(sortOrder: SortOrder): Comparator<OfficeWithRate> = when (sortOrder) {
         SortOrder.BEST_BUY -> compareByDescending<OfficeWithRate> { it.rate.buy }.thenBy { it.rate.sell }
         SortOrder.BEST_SELL -> compareBy<OfficeWithRate> { it.rate.sell }.thenByDescending { it.rate.buy }
-        SortOrder.NEAREST -> compareBy { it.distanceKm ?: Double.MAX_VALUE }
+        // Without a location all distances are unknown, so the best sell rate decides, as the location card says.
+        SortOrder.NEAREST -> compareBy<OfficeWithRate> { it.distanceKm ?: Double.MAX_VALUE }.thenBy { it.rate.sell }
     }
 }
