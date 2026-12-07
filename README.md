@@ -14,9 +14,9 @@ Final project for **Android Development (KBTU, Fall 2026)** by Alisher Mutaliyev
 |---|---|---|---|
 | <img src="screenshots/offices.png" width="200"> | <img src="screenshots/details.png" width="200"> | <img src="screenshots/favorites.png" width="200"> | <img src="screenshots/profile_dark.png" width="200"> |
 
-| Sign in | Offices, Nearest (dark) |
-|---|---|
-| <img src="screenshots/auth.png" width="200"> | <img src="screenshots/offices_dark.png" width="200"> |
+| Sign in | Offices, Nearest (dark) | Calculator |
+|---|---|---|
+| <img src="screenshots/auth.png" width="200"> | <img src="screenshots/offices_dark.png" width="200"> | <img src="screenshots/calculator.png" width="200"> |
 
 ## Features
 
@@ -26,9 +26,10 @@ Final project for **Android Development (KBTU, Fall 2026)** by Alisher Mutaliyev
 - **Offline mode:** offices are cached in Room. Without internet the app shows the saved rates and offers Retry.
 - **Favorites with notes** in Cloud Firestore: add, read, edit the note, delete with Undo.
 - **Office details:** working hours, all rates in one table, Call and Open in Maps buttons.
+- **Calculator** on the details screen: type an amount and see what buying or selling it costs at this office.
 - **Account:** sign up, sign in and sign out with Firebase Authentication. The session survives a restart.
 - **Settings** saved with DataStore: city, currency, sort order and theme (System / Light / Dark).
-- **Push notifications** through Firebase Cloud Messaging (topic `rates`).
+- **Push notifications** through Firebase Cloud Messaging: a message sent from the Firebase console (Messaging → New campaign → Topic `rates`) reaches every installed app.
 - English, Russian and Kazakh interface, light and dark theme, portrait and landscape.
 
 ## How the data gets into the app
@@ -166,7 +167,7 @@ Paths are relative to `app/src/main/java/kz/edu/kbtu/rateradar/`.
 | FN-5 | Loading, Empty, Error + Retry on every data screen | `presentation/components/StateViews.kt`, `common/ScreenStatus.kt` |
 | FN-6 | Room entity, DAO with `Flow`, database | `data/local/OfficeEntity.kt`, `OfficeDao.kt`, `RateRadarDatabase.kt` |
 | FN-7 | DataStore saves city, currency, sort order, theme | `data/repository/SettingsRepositoryImpl.kt` |
-| FN-9 | State survives rotation | ViewModels; `rememberSaveable` in `offices/OfficesRoute.kt`, `favorites/FavoritesScreen.kt`, `auth/AuthScreen.kt` |
+| FN-9 | State survives rotation | ViewModels; `rememberSaveable` in `offices/OfficesRoute.kt`, `favorites/FavoritesScreen.kt`, `auth/AuthScreen.kt`, `details/ExchangeCalculator.kt` |
 | FN-10 | `viewModelScope`, `Dispatchers.IO` for I/O, no `GlobalScope`/`runBlocking` | `presentation/*/*ViewModel.kt`, `data/repository/OfficeRepositoryImpl.kt` |
 | FN-11 | `stateIn` + `catch` | `presentation/offices/OfficesViewModel.kt`, `favorites/FavoritesViewModel.kt` |
 | FN-12 | Location permission: Deny shows an explanation, Allow sorts by distance | `presentation/offices/OfficesRoute.kt`, `components/LocationRationaleCard.kt`, `data/repository/LocationRepositoryImpl.kt` |
@@ -193,7 +194,16 @@ Should and Nice items:
 - UI-9 `AnimatedVisibility`, `Crossfade`, `animateItem`.
 - CQ-4: `lintDebug` reports 0 errors.
 
-Unit tests (23) live in `app/src/test/`. They cover the use cases (`GetOfficesUseCaseTest`, `FavoriteUseCasesTest`) and three ViewModels with fake repositories.
+Edge cases checked on the emulator:
+
+- Rotation on every screen, also with the note dialog open.
+- Android closes the app in the background: the search text comes back and the list is filtered again (`OfficesRoute.kt`).
+- A quick double tap on Back or on an office opens or closes only one screen (`navigation/AppNavHost.kt`).
+- Landscape with the keyboard open: `adjustResize` in `AndroidManifest.xml`, `imePadding` on the details screen.
+- System font size 200%: rates in the table stay on one line (`components/RatesTable.kt`).
+- No internet and location permission denied. If the location is turned off on the phone, Allow opens the location settings, and after coming back the list is sorted by distance (`OfficesRoute.kt`).
+
+Unit tests (26) live in `app/src/test/`. They cover the use cases (`GetOfficesUseCaseTest`, `FavoriteUseCasesTest`), the calculator math (`CurrencyRateTest`) and three ViewModels with fake repositories.
 
 ## Trace one tap through all layers
 

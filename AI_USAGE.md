@@ -69,7 +69,10 @@ Claude Code assisted with the final version:
 - the backend script that turns the kurs.kz page into one JSON file, based on the scraper from my earlier iOS project Tiynex;
 - the new layers: Room cache, DataStore settings, use cases, one ViewModel per screen, Koin modules, location and Firestore favorites with notes;
 - a design specification (colors, type, components) checked against the official Material 3 documentation, and the Compose screens built from it;
-- unit tests, the README and checks on a separate emulator.
+- unit tests, the README and checks on a separate emulator;
+- an edge-case pass on the emulator (rotation, the app closed in the background, double taps, landscape keyboard,
+  large font), which found and fixed a crash in the note dialog after rotation and an empty screen after a double tap on Back;
+- the amount calculator on the details screen, an idea taken from the converter in Tiynex.
 
 Firestore security rules were checked with the Firebase Local Emulator Suite: a user can read and write only `users/{own uid}/…`, other paths are denied.
 The README section "Trace one tap through all layers" is a study guide for the defense.
