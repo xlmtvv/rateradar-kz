@@ -43,7 +43,10 @@ fun ExchangeCalculator(rate: CurrencyRate, modifier: Modifier = Modifier) {
             OutlinedTextField(
                 value = amountText,
                 onValueChange = { text ->
-                    if (text.length <= MAX_AMOUNT_LENGTH && text.all { it.isDigit() || it == '.' || it == ',' }) {
+                    // Digits and one separator only, so the text is always a number or empty.
+                    val separators = text.count { it == '.' || it == ',' }
+                    val onlyNumberChars = text.all { it.isDigit() || it == '.' || it == ',' }
+                    if (text.length <= MAX_AMOUNT_LENGTH && separators <= 1 && onlyNumberChars) {
                         amountText = text
                     }
                 },

@@ -38,6 +38,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import kz.edu.kbtu.rateradar.R
@@ -53,6 +54,7 @@ import kz.edu.kbtu.rateradar.presentation.theme.Spacing
 fun ProfileScreen(
     state: ProfileUiState,
     notificationsAllowed: Boolean,
+    notificationsDenied: Boolean,
     onThemeModeSelected: (ThemeMode) -> Unit,
     onAllowNotificationsClick: () -> Unit,
     onSignOutClick: () -> Unit,
@@ -85,12 +87,16 @@ fun ProfileScreen(
                 Spacer(Modifier.height(Spacing.xl))
                 ThemeSelector(themeMode = state.themeMode, onThemeModeSelected = onThemeModeSelected)
                 Spacer(Modifier.height(Spacing.xl))
-                NotificationsItem(allowed = notificationsAllowed, onAllowClick = onAllowNotificationsClick)
+                NotificationsItem(
+                    allowed = notificationsAllowed,
+                    denied = notificationsDenied,
+                    onAllowClick = onAllowNotificationsClick,
+                )
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                 ListItem(
                     headlineContent = { Text(stringResource(R.string.sign_out)) },
                     leadingContent = { Icon(Icons.AutoMirrored.Outlined.Logout, contentDescription = null) },
-                    modifier = Modifier.clickable(onClick = onSignOutClick),
+                    modifier = Modifier.clickable(role = Role.Button, onClick = onSignOutClick),
                 )
             }
         }
@@ -158,9 +164,9 @@ private fun ThemeSelector(
     }
 }
 
-/** Shows "Allow" until the user grants the notification permission (Android 13 and newer). */
+/** Shows "Allow" until the user grants the notification permission, and "Open settings" after a refusal. */
 @Composable
-private fun NotificationsItem(allowed: Boolean, onAllowClick: () -> Unit) {
+private fun NotificationsItem(allowed: Boolean, denied: Boolean, onAllowClick: () -> Unit) {
     ListItem(
         headlineContent = { Text(stringResource(R.string.notifications)) },
         supportingContent = { Text(stringResource(R.string.notifications_summary)) },
@@ -170,7 +176,7 @@ private fun NotificationsItem(allowed: Boolean, onAllowClick: () -> Unit) {
                 Text(stringResource(R.string.notifications_on))
             } else {
                 TextButton(onClick = onAllowClick) {
-                    Text(stringResource(R.string.allow))
+                    Text(stringResource(if (denied) R.string.open_settings else R.string.allow))
                 }
             }
         },
@@ -184,6 +190,7 @@ private fun ProfileScreenPreview() {
         ProfileScreen(
             state = ProfileUiState(email = "student@kbtu.kz"),
             notificationsAllowed = false,
+            notificationsDenied = false,
             onThemeModeSelected = {},
             onAllowNotificationsClick = {},
             onSignOutClick = {},
@@ -198,6 +205,7 @@ private fun ProfileScreenDarkPreview() {
         ProfileScreen(
             state = ProfileUiState(email = "student@kbtu.kz", themeMode = ThemeMode.DARK),
             notificationsAllowed = true,
+            notificationsDenied = false,
             onThemeModeSelected = {},
             onAllowNotificationsClick = {},
             onSignOutClick = {},

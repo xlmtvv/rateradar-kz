@@ -1,5 +1,6 @@
 package kz.edu.kbtu.rateradar.presentation.favorites
 
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
@@ -25,7 +26,12 @@ fun FavoritesRoute(
 
     LaunchedEffect(state.removedFavorite) {
         if (state.removedFavorite != null) {
-            val result = snackbarHostState.showSnackbar(message = removedMessage, actionLabel = undoLabel)
+            // With an action the Snackbar would stay until tapped, so it hides after about 10 seconds.
+            val result = snackbarHostState.showSnackbar(
+                message = removedMessage,
+                actionLabel = undoLabel,
+                duration = SnackbarDuration.Long,
+            )
             if (result == SnackbarResult.ActionPerformed) {
                 viewModel.onUndoRemove()
             } else {

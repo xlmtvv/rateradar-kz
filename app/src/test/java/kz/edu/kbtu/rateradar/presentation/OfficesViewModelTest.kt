@@ -18,6 +18,7 @@ import kz.edu.kbtu.rateradar.fake.testOffice
 import kz.edu.kbtu.rateradar.presentation.common.ScreenStatus
 import kz.edu.kbtu.rateradar.presentation.offices.OfficesViewModel
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -95,6 +96,17 @@ class OfficesViewModelTest {
         viewModel.onSortOrderSelected(SortOrder.NEAREST)
 
         assertTrue(viewModel.uiState.value.showLocationRationale)
+    }
+
+    @Test
+    fun anotherSortOrderHidesLocationExplanation() = runTest {
+        val viewModel = createViewModel(FakeOfficeRepository(serverOffices = offices))
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+        viewModel.onSortOrderSelected(SortOrder.NEAREST)
+
+        viewModel.onSortOrderSelected(SortOrder.BEST_BUY)
+
+        assertFalse(viewModel.uiState.value.showLocationRationale)
     }
 
     @Test

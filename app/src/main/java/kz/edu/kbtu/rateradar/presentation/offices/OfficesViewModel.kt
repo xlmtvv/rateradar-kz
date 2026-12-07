@@ -115,7 +115,12 @@ class OfficesViewModel(
     /** For [SortOrder.NEAREST] the screen asks for the location permission before calling this. */
     fun onSortOrderSelected(sortOrder: SortOrder) {
         viewModelScope.launch { settingsRepository.setSortOrder(sortOrder) }
-        if (sortOrder == SortOrder.NEAREST) loadUserLocation()
+        if (sortOrder == SortOrder.NEAREST) {
+            loadUserLocation()
+        } else {
+            // The location card is only about "Nearest".
+            screenMessages.update { it.copy(showLocationRationale = false) }
+        }
     }
 
     fun onLocationPermissionDenied() {

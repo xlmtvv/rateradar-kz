@@ -20,7 +20,7 @@ Final project for **Android Development (KBTU, Fall 2026)** by Alisher Mutaliyev
 
 ## Features
 
-- **Real rates** of about 200 exchange offices in Almaty, Astana, Shymkent and Pavlodar for USD, EUR, RUB, CNY, GBP and KGS.
+- **Real rates** of more than 200 exchange offices in Almaty, Astana, Shymkent and Pavlodar for USD, EUR, RUB, CNY, GBP and KGS.
 - **Sorting** by the best buy rate, the best sell rate, or by distance (**Nearest** uses the location permission).
 - **Search** by office name or address, a city menu and currency chips.
 - **Offline mode:** offices are cached in Room. Without internet the app shows the saved rates and offers Retry.
@@ -123,7 +123,7 @@ app/src/main/java/kz/edu/kbtu/rateradar/
    4. Create a **Cloud Firestore** database and publish the rules from [`firestore.rules`](firestore.rules).
       With these rules each user can read and write only `users/{their uid}/…`.
 3. **API key:** not needed, because the offices JSON is public.
-4. Run the `app` configuration on an emulator or a phone with Android 7.0 or newer.
+4. Run the `app` configuration on an emulator or a phone with Android 8.0 or newer.
    For **Nearest** on the emulator, set a location in Almaty under *Extended controls → Location*.
 5. To refresh the offices data, run `sh backend/publish.sh`. It needs Python 3.10 or newer and no extra packages.
 
@@ -202,8 +202,10 @@ Edge cases checked on the emulator:
 - Landscape with the keyboard open: `adjustResize` in `AndroidManifest.xml`, `imePadding` on the details screen.
 - System font size 200%: rates in the table stay on one line (`components/RatesTable.kt`).
 - No internet and location permission denied. If the location is turned off on the phone, Allow opens the location settings, and after coming back the list is sorted by distance (`OfficesRoute.kt`).
+- Notification permission denied: the button changes to Open settings, and the row is checked again after coming back (`profile/ProfileRoute.kt`).
+- A broken offices file from the server shows the error state instead of crashing (`OfficeRepositoryImpl.refreshOffices`).
 
-Unit tests (26) live in `app/src/test/`. They cover the use cases (`GetOfficesUseCaseTest`, `FavoriteUseCasesTest`), the calculator math (`CurrencyRateTest`) and three ViewModels with fake repositories.
+Unit tests (27) live in `app/src/test/`. They cover the use cases (`GetOfficesUseCaseTest`, `FavoriteUseCasesTest`), the calculator math (`CurrencyRateTest`) and three ViewModels with fake repositories.
 
 ## Trace one tap through all layers
 

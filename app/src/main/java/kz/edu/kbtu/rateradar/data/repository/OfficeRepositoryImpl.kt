@@ -1,5 +1,6 @@
 package kz.edu.kbtu.rateradar.data.repository
 
+import com.google.gson.JsonParseException
 import java.io.IOException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -39,6 +40,9 @@ class OfficeRepositoryImpl(
         } catch (e: IOException) {
             Result.failure(e)
         } catch (e: HttpException) {
+            Result.failure(e)
+        } catch (e: JsonParseException) {
+            // The file was downloaded but its JSON is broken.
             Result.failure(e)
         }
     }
