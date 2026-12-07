@@ -19,4 +19,10 @@ data class CurrencyRate(
     val currency: Currency,
     val buy: Double,
     val sell: Double,
-)
+) {
+    /** Tenge you pay to buy [amount] units from the office, so the office's sell rate is used. */
+    fun costToBuy(amount: Double): Double = amount * sell
+
+    /** Tenge you get when you sell [amount] units to the office, so the office's buy rate is used. */
+    fun incomeFromSelling(amount: Double): Double = amount * buy
+}

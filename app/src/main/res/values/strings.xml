@@ -79,6 +79,11 @@
     <string name="updated_ago">Updated %1$s</string>
     <string name="rates">Rates</string>
     <string name="currency">Currency</string>
+    <string name="calculator">Calculator</string>
+    <string name="amount_label">Amount, %1$s</string>
+    <string name="you_pay_buying">You pay (buying)</string>
+    <string name="you_get_selling">You get (selling)</string>
+    <string name="total_value">%1$,.2f ₸</string>
     <string name="your_note">Your note</string>
     <string name="note_hint">Add a note on the Favorites tab</string>
     <string name="office_error_title">Couldn\'t load the office</string>

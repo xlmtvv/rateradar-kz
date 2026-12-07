@@ -6,9 +6,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -56,7 +58,7 @@ import kz.edu.kbtu.rateradar.presentation.theme.RateRadarTheme
 import kz.edu.kbtu.rateradar.presentation.theme.Sizes
 import kz.edu.kbtu.rateradar.presentation.theme.Spacing
 
-/** Everything about one office: address, hours, contacts, all rates and the user's note. */
+/** Everything about one office: address, hours, contacts, all rates, a calculator and the user's note. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun OfficeDetailsScreen(
@@ -119,7 +121,9 @@ fun OfficeDetailsScreen(
                 content = state,
                 onCallClick = onCallClick,
                 onOpenMapClick = onOpenMapClick,
-                modifier = Modifier.padding(innerPadding),
+                modifier = Modifier
+                    .padding(innerPadding)
+                    .consumeWindowInsets(innerPadding),
             )
         }
     }
@@ -137,6 +141,8 @@ private fun OfficeDetailsContent(
     Box(
         modifier = modifier
             .fillMaxSize()
+            // The keyboard of the calculator field must not cover the field.
+            .imePadding()
             .verticalScroll(rememberScrollState()),
         contentAlignment = Alignment.TopCenter,
     ) {
@@ -153,6 +159,13 @@ private fun OfficeDetailsContent(
             SectionTitle(stringResource(R.string.rates))
             Spacer(Modifier.height(Spacing.sm))
             RatesTable(rates = office.rates, selectedCurrency = content.selectedCurrency)
+            val selectedRate = office.rateFor(content.selectedCurrency)
+            if (selectedRate != null) {
+                Spacer(Modifier.height(Spacing.xl))
+                SectionTitle(stringResource(R.string.calculator))
+                Spacer(Modifier.height(Spacing.sm))
+                ExchangeCalculator(rate = selectedRate)
+            }
             if (content.isFavorite) {
                 Spacer(Modifier.height(Spacing.xl))
                 NoteSection(note = content.note)

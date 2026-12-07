@@ -79,6 +79,11 @@
     <string name="updated_ago">Обновлено %1$s</string>
     <string name="rates">Курсы</string>
     <string name="currency">Валюта</string>
+    <string name="calculator">Калькулятор</string>
+    <string name="amount_label">Сумма, %1$s</string>
+    <string name="you_pay_buying">Вы заплатите (покупка)</string>
+    <string name="you_get_selling">Вы получите (продажа)</string>
+    <string name="total_value">%1$,.2f ₸</string>
     <string name="your_note">Ваша заметка</string>
     <string name="note_hint">Добавьте заметку во вкладке «Избранное»</string>
     <string name="office_error_title">Не удалось загрузить обменник</string>

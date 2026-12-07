@@ -79,6 +79,11 @@
     <string name="updated_ago">Жаңартылды: %1$s</string>
     <string name="rates">Бағамдар</string>
     <string name="currency">Валюта</string>
+    <string name="calculator">Калькулятор</string>
+    <string name="amount_label">Сома, %1$s</string>
+    <string name="you_pay_buying">Төлейсіз (сатып алу)</string>
+    <string name="you_get_selling">Аласыз (сату)</string>
+    <string name="total_value">%1$,.2f ₸</string>
     <string name="your_note">Сіздің жазбаңыз</string>
     <string name="note_hint">Жазбаны «Таңдаулылар» бөлімінде қосыңыз</string>
     <string name="office_error_title">Айырбастау орны жүктелмеді</string>
