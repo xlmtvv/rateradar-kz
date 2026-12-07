@@ -17,13 +17,10 @@ class LocationRepositoryImpl(
     private val locationClient: FusedLocationProviderClient,
 ) : LocationRepository {
 
-    @SuppressLint("MissingPermission") // hasLocationPermission() is checked first
+    @SuppressLint("MissingPermission")
     override suspend fun getCurrentLocation(): GeoPoint? {
         if (!hasLocationPermission()) return null
         return try {
-            // The last known location is instant and good enough to find a nearby office.
-            // Right after a restart there is none, so ask for a fresh one. High accuracy can use GPS,
-            // which also works without a network (and on the emulator).
             val location = locationClient.lastLocation.await()
                 ?: locationClient.getCurrentLocation(Priority.PRIORITY_HIGH_ACCURACY, null).await()
             location?.let { GeoPoint(it.latitude, it.longitude) }

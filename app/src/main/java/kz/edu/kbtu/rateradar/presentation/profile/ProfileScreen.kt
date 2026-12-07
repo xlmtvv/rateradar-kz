@@ -48,7 +48,6 @@ import kz.edu.kbtu.rateradar.presentation.theme.RateRadarTheme
 import kz.edu.kbtu.rateradar.presentation.theme.Sizes
 import kz.edu.kbtu.rateradar.presentation.theme.Spacing
 
-/** Account email, theme choice, notifications and sign out. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProfileScreen(
@@ -164,7 +163,6 @@ private fun ThemeSelector(
     }
 }
 
-/** Shows "Allow" until the user grants the notification permission, and "Open settings" after a refusal. */
 @Composable
 private fun NotificationsItem(allowed: Boolean, denied: Boolean, onAllowClick: () -> Unit) {
     ListItem(

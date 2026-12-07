@@ -49,7 +49,6 @@ import kz.edu.kbtu.rateradar.presentation.theme.RateRadarTheme
 import kz.edu.kbtu.rateradar.presentation.theme.Sizes
 import kz.edu.kbtu.rateradar.presentation.theme.Spacing
 
-/** The list of exchange offices with city, currency, search and sort controls. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun OfficesScreen(
@@ -91,8 +90,6 @@ fun OfficesScreen(
                 .fillMaxSize()
                 .padding(innerPadding),
         ) {
-            // Empty and Content both show the list with the search field. They are one Crossfade
-            // state, so the field is not recreated (and the keyboard stays) when nothing is found.
             val shownStatus = if (state.status == ScreenStatus.EMPTY) ScreenStatus.CONTENT else state.status
             Crossfade(targetState = shownStatus, label = "offices status") { status ->
                 when (status) {
@@ -122,10 +119,6 @@ fun OfficesScreen(
     }
 }
 
-/**
- * The search field, chips and header are items of the same list as the cards,
- * so in landscape they scroll away and leave the space to the offices.
- */
 @Composable
 private fun OfficesList(
     state: OfficesUiState,

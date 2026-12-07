@@ -21,7 +21,6 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.koin.androidx.compose.koinViewModel
 
-/** Connects the Profile screen to its ViewModel and asks for the notification permission. */
 @Composable
 fun ProfileRoute(
     onSignedOut: () -> Unit,
@@ -30,7 +29,6 @@ fun ProfileRoute(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     var notificationsAllowed by remember { mutableStateOf(context.areNotificationsAllowed()) }
-    // After a refusal Android may not show the dialog again, so the button opens the system settings instead.
     var notificationsDenied by rememberSaveable { mutableStateOf(false) }
     val notificationPermissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission(),
@@ -38,7 +36,6 @@ fun ProfileRoute(
         notificationsAllowed = granted
         notificationsDenied = !granted
     }
-    // Back from the system settings: the user may have turned notifications on or off there.
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         notificationsAllowed = context.areNotificationsAllowed()
     }
@@ -62,12 +59,10 @@ fun ProfileRoute(
     )
 }
 
-/** Before Android 13 notifications do not need a runtime permission. */
 private fun Context.areNotificationsAllowed(): Boolean =
     Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
         ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) ==
         PackageManager.PERMISSION_GRANTED
 
-/** This app's notification page in the system settings. */
 private fun notificationSettingsIntent(context: Context): Intent =
     Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)

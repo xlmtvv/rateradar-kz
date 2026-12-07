@@ -6,11 +6,9 @@ import androidx.compose.ui.res.stringResource
 import kz.edu.kbtu.rateradar.R
 import kotlin.math.roundToInt
 
-/** "456.50 ₸" */
 @Composable
 fun formatRate(value: Double): String = stringResource(R.string.rate_value, value)
 
-/** "350 m" under one kilometer, otherwise "1.2 km". */
 @Composable
 fun formatDistance(distanceKm: Double): String =
     if (distanceKm < 1) {
@@ -19,7 +17,6 @@ fun formatDistance(distanceKm: Double): String =
         stringResource(R.string.distance_kilometers, distanceKm)
     }
 
-/** "Updated 5 minutes ago". Android translates the "5 minutes ago" part itself. */
 @Composable
 fun formatUpdatedAgo(updatedAtMillis: Long): String {
     val timeAgo = DateUtils.getRelativeTimeSpanString(

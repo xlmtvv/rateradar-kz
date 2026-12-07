@@ -10,7 +10,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 
-/** A menu item with a check mark when it is the current choice. */
 @Composable
 fun SelectableMenuItem(
     text: String,

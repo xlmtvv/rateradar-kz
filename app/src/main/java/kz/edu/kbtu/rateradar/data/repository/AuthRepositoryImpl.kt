@@ -11,7 +11,6 @@ import kotlinx.coroutines.tasks.await
 import kz.edu.kbtu.rateradar.domain.model.AuthResult
 import kz.edu.kbtu.rateradar.domain.repository.AuthRepository
 
-/** Firebase Auth keeps the session on the device, so the user stays signed in after a restart. */
 class AuthRepositoryImpl(private val auth: FirebaseAuth) : AuthRepository {
 
     override val isSignedIn: Boolean
@@ -32,7 +31,6 @@ class AuthRepositoryImpl(private val auth: FirebaseAuth) : AuthRepository {
         auth.signOut()
     }
 
-    // The weak password exception extends the invalid credentials exception, so it is caught first.
     private suspend fun authenticate(action: suspend () -> Unit): AuthResult =
         try {
             action()

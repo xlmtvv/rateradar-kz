@@ -17,7 +17,6 @@ import kz.edu.kbtu.rateradar.data.mapper.toFavorite
 import kz.edu.kbtu.rateradar.domain.model.Favorite
 import kz.edu.kbtu.rateradar.domain.repository.FavoriteRepository
 
-/** Favorites live in Firestore at users/{uid}/favorites/{officeId}. Only the owner can read them (firestore.rules). */
 class FavoriteRepositoryImpl(
     private val auth: FirebaseAuth,
     private val firestore: FirebaseFirestore,

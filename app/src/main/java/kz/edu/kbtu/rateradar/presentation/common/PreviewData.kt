@@ -8,7 +8,6 @@ import kz.edu.kbtu.rateradar.domain.model.GeoPoint
 import kz.edu.kbtu.rateradar.domain.model.Office
 import kz.edu.kbtu.rateradar.domain.model.OfficeWithRate
 
-/** Fake data for @Preview functions only. */
 object PreviewData {
 
     private val rates = listOf(

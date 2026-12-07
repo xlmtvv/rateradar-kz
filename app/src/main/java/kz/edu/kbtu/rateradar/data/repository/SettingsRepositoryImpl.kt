@@ -16,7 +16,6 @@ import kz.edu.kbtu.rateradar.domain.model.SortOrder
 import kz.edu.kbtu.rateradar.domain.model.ThemeMode
 import kz.edu.kbtu.rateradar.domain.repository.SettingsRepository
 
-/** Saves user choices with DataStore Preferences. Missing or unknown values fall back to defaults. */
 class SettingsRepositoryImpl(private val dataStore: DataStore<Preferences>) : SettingsRepository {
 
     override val settings: Flow<AppSettings> = dataStore.data

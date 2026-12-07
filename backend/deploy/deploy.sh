@@ -1,7 +1,4 @@
 #!/bin/sh
-# Copies backend/ to the server and restarts the service.
-# Run from the project folder:  sh backend/deploy/deploy.sh
-# The nginx config and the certificate are set up once, see README.md → Backend.
 set -e
 HOST=${RATERADAR_HOST:-bastaxi-test}
 

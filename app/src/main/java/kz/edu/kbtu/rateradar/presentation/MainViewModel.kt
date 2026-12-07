@@ -11,13 +11,11 @@ import kz.edu.kbtu.rateradar.domain.model.ThemeMode
 import kz.edu.kbtu.rateradar.domain.repository.AuthRepository
 import kz.edu.kbtu.rateradar.domain.repository.SettingsRepository
 
-/** State of the whole app: the theme and whether to start on the sign-in screen. */
 class MainViewModel(
     settingsRepository: SettingsRepository,
     authRepository: AuthRepository,
 ) : ViewModel() {
 
-    // Read once: the first screen is chosen only when the app starts.
     private val isSignedIn = authRepository.isSignedIn
 
     val uiState: StateFlow<MainUiState> = settingsRepository.settings

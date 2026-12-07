@@ -31,7 +31,6 @@ import kz.edu.kbtu.rateradar.presentation.theme.RateRadarTheme
 import kz.edu.kbtu.rateradar.presentation.theme.Sizes
 import kz.edu.kbtu.rateradar.presentation.theme.Spacing
 
-/** A saved office with its note and the Edit note / Remove buttons. */
 @Composable
 fun FavoriteCard(
     favorite: Favorite,

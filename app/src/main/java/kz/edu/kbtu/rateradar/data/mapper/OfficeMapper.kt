@@ -10,7 +10,6 @@ import kz.edu.kbtu.rateradar.domain.model.CurrencyRate
 import kz.edu.kbtu.rateradar.domain.model.GeoPoint
 import kz.edu.kbtu.rateradar.domain.model.Office
 
-/** JSON from the backend → Room row. Returns null when an important field is missing. */
 fun OfficeDto.toEntity(): OfficeEntity? {
     val id = id ?: return null
     val city = City.fromId(city) ?: return null
@@ -41,7 +40,6 @@ private fun RateDto.toEntity(): RateEntity? {
     return RateEntity(currency = currency.name, buy = buy, sell = sell)
 }
 
-/** Room row → domain model used by the rest of the app. */
 fun OfficeEntity.toDomain(): Office? {
     val city = City.fromId(city) ?: return null
     return Office(

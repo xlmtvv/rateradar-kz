@@ -6,10 +6,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalContext
 
-/**
- * Shows [message] in a Snackbar once, then calls [onMessageShown]
- * so the ViewModel clears it and it is not shown again after rotation.
- */
 @Composable
 fun SnackbarMessageEffect(
     @StringRes message: Int?,

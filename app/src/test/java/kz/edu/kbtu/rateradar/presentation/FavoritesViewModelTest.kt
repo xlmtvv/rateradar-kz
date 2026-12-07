@@ -25,7 +25,6 @@ class FavoritesViewModelTest {
     private val favorite = Favorite("1", "Abay Exchange", "Abay Ave 52", note = "near home")
     private val repository = FakeFavoriteRepository(listOf(favorite))
 
-    // Created inside each test, after MainDispatcherRule has replaced Dispatchers.Main.
     private fun createViewModel() = FavoritesViewModel(repository, UpdateFavoriteNoteUseCase(repository))
 
     @Test

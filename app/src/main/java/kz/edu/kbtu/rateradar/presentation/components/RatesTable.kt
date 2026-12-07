@@ -32,10 +32,6 @@ import kz.edu.kbtu.rateradar.presentation.theme.RateTextStyleSmall
 import kz.edu.kbtu.rateradar.presentation.theme.Sizes
 import kz.edu.kbtu.rateradar.presentation.theme.Spacing
 
-/**
- * All rates of one office. The row of [selectedCurrency] has a slightly darker background.
- * Rate columns never wrap, so with a large system font the currency name moves to a new line instead of "₸".
- */
 @Composable
 fun RatesTable(
     rates: List<CurrencyRate>,
@@ -118,7 +114,6 @@ private fun RateText(text: String) {
     )
 }
 
-// The same width in the header and in the rows keeps the columns aligned; the start padding keeps them apart.
 private val RateColumnModifier = Modifier
     .padding(start = Spacing.sm)
     .widthIn(min = Sizes.rateColumnWidth)

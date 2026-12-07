@@ -2,7 +2,6 @@ package kz.edu.kbtu.rateradar.presentation.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Light scheme: deep azure primary, steppe-gold tertiary, neutral surfaces.
 val PrimaryLight = Color(0xFF0B6286)
 val OnPrimaryLight = Color(0xFFFFFFFF)
 val PrimaryContainerLight = Color(0xFFC6E7FF)
@@ -38,7 +37,6 @@ val InverseSurfaceLight = Color(0xFF2D3135)
 val InverseOnSurfaceLight = Color(0xFFEEF1F5)
 val InversePrimaryLight = Color(0xFF85CFFF)
 
-// Dark scheme: the same hues with lighter tones.
 val PrimaryDark = Color(0xFF85CFFF)
 val OnPrimaryDark = Color(0xFF00344B)
 val PrimaryContainerDark = Color(0xFF004C69)

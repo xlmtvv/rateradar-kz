@@ -1,6 +1,5 @@
 package kz.edu.kbtu.rateradar.domain.model
 
-/** User choices that are kept after the app is closed. */
 data class AppSettings(
     val city: City = City.ALMATY,
     val currency: Currency = Currency.USD,

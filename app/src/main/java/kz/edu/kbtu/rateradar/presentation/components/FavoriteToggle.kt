@@ -11,7 +11,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import kz.edu.kbtu.rateradar.R
 
-/** The heart button used on office cards and on the details screen. */
 @Composable
 fun FavoriteToggle(
     isFavorite: Boolean,

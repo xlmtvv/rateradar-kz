@@ -25,7 +25,6 @@ import kz.edu.kbtu.rateradar.R
 import kz.edu.kbtu.rateradar.presentation.theme.RateRadarTheme
 import kz.edu.kbtu.rateradar.presentation.theme.Spacing
 
-/** Explains why the app needs the location after the user denied the permission. */
 @Composable
 fun LocationRationaleCard(
     onAllowClick: () -> Unit,

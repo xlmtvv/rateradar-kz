@@ -16,10 +16,6 @@ import kz.edu.kbtu.rateradar.domain.model.Office
 import kz.edu.kbtu.rateradar.domain.repository.OfficeRepository
 import retrofit2.HttpException
 
-/**
- * Offline-first: screens always read offices from Room,
- * and [refreshOffices] replaces the Room cache with fresh data from the API.
- */
 class OfficeRepositoryImpl(
     private val api: RateRadarApi,
     private val officeDao: OfficeDao,
@@ -42,7 +38,6 @@ class OfficeRepositoryImpl(
         } catch (e: HttpException) {
             Result.failure(e)
         } catch (e: JsonParseException) {
-            // The file was downloaded but its JSON is broken.
             Result.failure(e)
         }
     }

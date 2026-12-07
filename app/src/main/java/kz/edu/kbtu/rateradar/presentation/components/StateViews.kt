@@ -31,7 +31,6 @@ import kz.edu.kbtu.rateradar.presentation.theme.RateRadarTheme
 import kz.edu.kbtu.rateradar.presentation.theme.Sizes
 import kz.edu.kbtu.rateradar.presentation.theme.Spacing
 
-/** A spinner in the middle of the screen, shown on the first load. */
 @Composable
 fun LoadingState(modifier: Modifier = Modifier) {
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -39,10 +38,6 @@ fun LoadingState(modifier: Modifier = Modifier) {
     }
 }
 
-/**
- * Icon, title and text for an empty list, with an optional [action] button.
- * Pass `Modifier.fillMaxSize().verticalScroll(...)` when it fills the whole screen.
- */
 @Composable
 fun EmptyState(
     icon: ImageVector,
@@ -61,7 +56,6 @@ fun EmptyState(
     )
 }
 
-/** An error message with a Retry button. */
 @Composable
 fun ErrorState(
     title: String,

@@ -1,13 +1,3 @@
-"""
-RateRadar backend: reading exchange rates from kurs.kz.
-
-download_offices() downloads the exchange offices of four cities from kurs.kz,
-keeps the six currencies the app needs and returns them as one dict.
-backend/server.py calls it every 10 minutes and serves the result to the app.
-
-Check it by hand:  python3 backend/update_offices.py
-"""
-
 import json
 import re
 import time
@@ -33,7 +23,6 @@ def download_page(city: str) -> str:
 
 
 def read_offices(html: str) -> list[dict]:
-    """kurs.kz keeps all offices of the page in a JavaScript variable `var punkts = [...]`."""
     match = re.search(r"var\s+punkts\s*=\s*(\[.*?\])\s*;", html, re.DOTALL)
     if match is None:
         return []
@@ -42,7 +31,6 @@ def read_offices(html: str) -> list[dict]:
 
 
 def to_time(value: str) -> str:
-    """kurs.kz writes times as 9:00, 9.00 or 9,00. The app shows them as 09:00."""
     match = re.fullmatch(r"(\d{1,2})\D(\d{2})", value.strip())
     if match is None:
         return value.strip()
@@ -103,7 +91,6 @@ def to_office(raw: dict, city: str) -> dict | None:
 
 
 def download_offices() -> dict:
-    """All offices of the four cities with their rates. Raises an error if kurs.kz gives nothing."""
     offices = {}
     for city in CITIES:
         page = download_page(city)
@@ -111,7 +98,7 @@ def download_offices() -> dict:
             office = to_office(raw, city)
             if office is not None:
                 offices[office["id"]] = office
-        time.sleep(2)  # be polite to kurs.kz
+        time.sleep(2)
 
     if not offices:
         raise RuntimeError("kurs.kz returned no offices")

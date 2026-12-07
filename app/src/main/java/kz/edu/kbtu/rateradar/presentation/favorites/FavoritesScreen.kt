@@ -42,7 +42,6 @@ import kz.edu.kbtu.rateradar.presentation.theme.RateRadarTheme
 import kz.edu.kbtu.rateradar.presentation.theme.Sizes
 import kz.edu.kbtu.rateradar.presentation.theme.Spacing
 
-/** Saved offices with personal notes. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FavoritesScreen(
@@ -54,7 +53,6 @@ fun FavoritesScreen(
     onRetry: () -> Unit,
 ) {
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
-    // The open dialog and its text survive rotation.
     var editingOfficeId by rememberSaveable { mutableStateOf<String?>(null) }
     var noteText by rememberSaveable { mutableStateOf("") }
 
@@ -101,7 +99,6 @@ fun FavoritesScreen(
         }
     }
 
-    // If the favorite was removed while the dialog was open, the dialog closes.
     val editingFavorite = state.favorites.find { it.officeId == editingOfficeId }
     if (editingFavorite != null) {
         NoteDialog(

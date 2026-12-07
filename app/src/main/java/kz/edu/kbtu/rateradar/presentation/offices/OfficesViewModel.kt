@@ -49,7 +49,6 @@ class OfficesViewModel(
         OfficeFilter(settings.city, settings.currency, settings.sortOrder, query, location)
     }
 
-    /** The filter together with the offices that match it, so the screen never mixes old and new data. */
     @OptIn(ExperimentalCoroutinesApi::class)
     private val filteredOffices = filter.flatMapLatest { filter ->
         getOffices(filter).map { offices -> filter to offices }
@@ -112,13 +111,11 @@ class OfficesViewModel(
         viewModelScope.launch { settingsRepository.setCurrency(currency) }
     }
 
-    /** For [SortOrder.NEAREST] the screen asks for the location permission before calling this. */
     fun onSortOrderSelected(sortOrder: SortOrder) {
         viewModelScope.launch { settingsRepository.setSortOrder(sortOrder) }
         if (sortOrder == SortOrder.NEAREST) {
             loadUserLocation()
         } else {
-            // The location card is only about "Nearest".
             screenMessages.update { it.copy(showLocationRationale = false) }
         }
     }

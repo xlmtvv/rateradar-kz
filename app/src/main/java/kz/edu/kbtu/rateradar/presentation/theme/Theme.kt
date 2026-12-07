@@ -88,10 +88,6 @@ private val DarkColorScheme = darkColorScheme(
     surfaceDim = SurfaceDimDark,
 )
 
-/**
- * The app theme. [darkTheme] comes from the user's choice in Profile (System / Light / Dark),
- * so the status and navigation bar icons are switched here too: dark icons on a light theme.
- */
 @Composable
 fun RateRadarTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),

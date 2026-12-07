@@ -4,7 +4,6 @@ import kz.edu.kbtu.rateradar.domain.model.Favorite
 import kz.edu.kbtu.rateradar.domain.model.Office
 import kz.edu.kbtu.rateradar.domain.repository.FavoriteRepository
 
-/** Saves the office to favorites, or removes it when it is already saved. */
 class ToggleFavoriteUseCase(private val favoriteRepository: FavoriteRepository) {
 
     suspend operator fun invoke(office: Office, isFavorite: Boolean): Result<Unit> =

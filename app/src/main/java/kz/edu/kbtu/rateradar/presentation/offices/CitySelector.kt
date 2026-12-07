@@ -23,7 +23,6 @@ import kz.edu.kbtu.rateradar.domain.model.City
 import kz.edu.kbtu.rateradar.presentation.common.labelRes
 import kz.edu.kbtu.rateradar.presentation.components.SelectableMenuItem
 
-/** The city name in the top app bar. Tapping it opens a menu with all cities. */
 @Composable
 fun CitySelector(
     city: City,

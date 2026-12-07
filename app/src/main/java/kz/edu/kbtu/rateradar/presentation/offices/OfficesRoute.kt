@@ -34,29 +34,23 @@ private val LOCATION_PERMISSIONS = arrayOf(
     Manifest.permission.ACCESS_FINE_LOCATION,
 )
 
-/** Connects the Offices screen to its ViewModel and handles permissions and Snackbars. */
 @Composable
 fun OfficesRoute(
     onOfficeClick: (String) -> Unit,
     viewModel: OfficesViewModel = koinViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    // The search text belongs to the screen; the ViewModel only receives it.
     var query by rememberSaveable { mutableStateOf("") }
-    // If Android closed the app in the background, the text comes back from rememberSaveable,
-    // but the ViewModel is new and empty, so it gets the restored text again.
     LaunchedEffect(Unit) { viewModel.onQueryChange(query) }
     val snackbarHostState = remember { SnackbarHostState() }
     val context = LocalContext.current
 
-    // Back from the location settings: if the explanation is still shown, try to get the location again.
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         if (state.showLocationRationale && context.hasLocationPermission()) {
             viewModel.onSortOrderSelected(SortOrder.NEAREST)
         }
     }
 
-    // The user may allow only the approximate location, which is enough for "Nearest".
     val locationPermissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions(),
     ) { results ->
@@ -96,7 +90,6 @@ fun OfficesRoute(
         onOfficeClick = onOfficeClick,
         onFavoriteClick = viewModel::onFavoriteClick,
         onAllowLocationClick = {
-            // The permission can be granted while the location itself is turned off on the phone.
             if (context.hasLocationPermission()) {
                 context.startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))
             } else {
@@ -108,7 +101,6 @@ fun OfficesRoute(
     )
 }
 
-/** "Showing saved rates, no connection" with a Retry action. */
 @Composable
 private fun OfflineSnackbarEffect(
     show: Boolean,
@@ -136,6 +128,5 @@ private fun Context.hasLocationPermission(): Boolean =
         ContextCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_GRANTED
     }
 
-/** Opens this app's page in the system settings, where the user can allow the location. */
 private fun appSettingsIntent(context: Context): Intent =
     Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:${context.packageName}".toUri())

@@ -3,7 +3,6 @@ package kz.edu.kbtu.rateradar.domain.repository
 import kotlinx.coroutines.flow.Flow
 import kz.edu.kbtu.rateradar.domain.model.Favorite
 
-/** Favorites of the signed-in user. */
 interface FavoriteRepository {
     fun observeFavorites(): Flow<List<Favorite>>
 

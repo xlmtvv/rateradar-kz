@@ -6,7 +6,6 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import kz.edu.kbtu.rateradar.presentation.RateRadarRoot
 
-/** The only Activity. It just shows the Compose UI; navigation happens inside RateRadarRoot. */
 class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {

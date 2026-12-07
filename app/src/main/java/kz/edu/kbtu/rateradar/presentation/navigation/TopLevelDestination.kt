@@ -11,7 +11,6 @@ import androidx.compose.material.icons.outlined.Person
 import androidx.compose.ui.graphics.vector.ImageVector
 import kz.edu.kbtu.rateradar.R
 
-/** The three tabs of the bottom navigation bar. */
 enum class TopLevelDestination(
     val route: String,
     @StringRes val labelRes: Int,

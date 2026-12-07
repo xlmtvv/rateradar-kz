@@ -56,7 +56,6 @@ class OfficeDetailsViewModel(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), OfficeDetailsUiState.Loading)
 
     init {
-        // Normally the Offices screen has already saved the office. If not, download it.
         loadJob = viewModelScope.launch {
             val isSaved = officeRepository.observeOffice(officeId).first() != null
             loadState.value = if (isSaved) LoadState() else download()

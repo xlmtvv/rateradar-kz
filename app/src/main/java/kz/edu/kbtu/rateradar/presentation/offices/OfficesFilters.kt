@@ -52,7 +52,6 @@ import kz.edu.kbtu.rateradar.presentation.components.SelectableMenuItem
 import kz.edu.kbtu.rateradar.presentation.theme.Sizes
 import kz.edu.kbtu.rateradar.presentation.theme.Spacing
 
-/** A round search field. The keyboard hides when the user presses Search. */
 @Composable
 fun OfficesSearchField(
     query: String,
@@ -88,7 +87,6 @@ fun OfficesSearchField(
     )
 }
 
-/** One chip per currency; only one can be selected. */
 @Composable
 fun CurrencyChips(
     selectedCurrency: Currency,
@@ -122,7 +120,6 @@ fun CurrencyChips(
     }
 }
 
-/** "118 offices" on the left and the sort menu on the right. */
 @Composable
 fun OfficesListHeader(
     officeCount: Int,

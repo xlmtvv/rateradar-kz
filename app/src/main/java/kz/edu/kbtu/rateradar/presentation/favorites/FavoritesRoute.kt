@@ -13,7 +13,6 @@ import kz.edu.kbtu.rateradar.R
 import kz.edu.kbtu.rateradar.presentation.common.SnackbarMessageEffect
 import org.koin.androidx.compose.koinViewModel
 
-/** Connects the Favorites screen to its ViewModel and shows the Undo Snackbar. */
 @Composable
 fun FavoritesRoute(
     onFavoriteClick: (String) -> Unit,
@@ -26,7 +25,6 @@ fun FavoritesRoute(
 
     LaunchedEffect(state.removedFavorite) {
         if (state.removedFavorite != null) {
-            // With an action the Snackbar would stay until tapped, so it hides after about 10 seconds.
             val result = snackbarHostState.showSnackbar(
                 message = removedMessage,
                 actionLabel = undoLabel,

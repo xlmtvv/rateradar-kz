@@ -24,7 +24,6 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
 val dataModule = module {
-    // Network
     single {
         Retrofit.Builder()
             .baseUrl(RateRadarApi.BASE_URL)
@@ -33,19 +32,16 @@ val dataModule = module {
             .create(RateRadarApi::class.java)
     }
 
-    // Local storage
     single {
         Room.databaseBuilder(androidContext(), RateRadarDatabase::class.java, "rateradar.db").build()
     }
     single { get<RateRadarDatabase>().officeDao() }
     single { androidContext().settingsDataStore }
 
-    // Firebase and location
     single { Firebase.auth }
     single { Firebase.firestore }
     single { LocationServices.getFusedLocationProviderClient(androidContext()) }
 
-    // Repositories
     single<OfficeRepository> { OfficeRepositoryImpl(get(), get()) }
     single<FavoriteRepository> { FavoriteRepositoryImpl(get(), get()) }
     single<AuthRepository> { AuthRepositoryImpl(get()) }

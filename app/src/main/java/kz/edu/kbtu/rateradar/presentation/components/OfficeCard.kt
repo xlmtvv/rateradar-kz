@@ -29,10 +29,6 @@ import kz.edu.kbtu.rateradar.presentation.theme.RateRadarTheme
 import kz.edu.kbtu.rateradar.presentation.theme.RateTextStyle
 import kz.edu.kbtu.rateradar.presentation.theme.Spacing
 
-/**
- * One office in the list: name, address, buy and sell rates, distance and a heart.
- * The rate the list is sorted by is drawn in the primary color.
- */
 @Composable
 fun OfficeCard(
     item: OfficeWithRate,
@@ -46,7 +42,6 @@ fun OfficeCard(
     val buy = formatRate(item.rate.buy)
     val sell = formatRate(item.rate.sell)
     val distance = item.distanceKm?.let { formatDistance(it) }
-    // TalkBack reads the whole card as one sentence.
     val description = listOfNotNull(
         stringResource(R.string.rate_description, office.name, buy, sell),
         distance,
@@ -75,7 +70,6 @@ fun OfficeCard(
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
-                // Moved to the corner so the icon lines up with the card padding.
                 FavoriteToggle(
                     isFavorite = isFavorite,
                     officeName = office.name,

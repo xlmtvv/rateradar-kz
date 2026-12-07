@@ -20,7 +20,6 @@ import kz.edu.kbtu.rateradar.presentation.common.SnackbarMessageEffect
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
 
-/** Connects the details screen to its ViewModel and opens the dialer and maps apps. */
 @Composable
 fun OfficeDetailsRoute(
     officeId: String,
@@ -33,7 +32,6 @@ fun OfficeDetailsRoute(
     val scope = rememberCoroutineScope()
     val noAppMessage = stringResource(R.string.no_app_found)
 
-    // Shows a Snackbar when the phone has no app for the action (for example, no maps app).
     fun open(intent: Intent) {
         if (!context.tryStartActivity(intent)) {
             scope.launch { snackbarHostState.showSnackbar(noAppMessage) }
@@ -54,7 +52,6 @@ fun OfficeDetailsRoute(
     )
 }
 
-/** "geo:43.22,76.9?q=43.22,76.9(Name)" puts a pin with the office name in any maps app. */
 private fun Office.mapUri(): Uri {
     val coordinates = "${location.latitude},${location.longitude}"
     return "geo:$coordinates?q=$coordinates(${Uri.encode(name)})".toUri()

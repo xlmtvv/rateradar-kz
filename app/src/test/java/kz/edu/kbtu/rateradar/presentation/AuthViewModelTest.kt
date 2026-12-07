@@ -18,7 +18,6 @@ class AuthViewModelTest {
     val mainDispatcherRule = MainDispatcherRule()
 
     private val repository = FakeAuthRepository()
-    // Created on first use, after MainDispatcherRule has replaced Dispatchers.Main.
     private val viewModel by lazy { AuthViewModel(repository) }
 
     @Test

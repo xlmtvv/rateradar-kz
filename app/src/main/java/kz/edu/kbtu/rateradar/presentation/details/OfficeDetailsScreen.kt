@@ -58,7 +58,6 @@ import kz.edu.kbtu.rateradar.presentation.theme.RateRadarTheme
 import kz.edu.kbtu.rateradar.presentation.theme.Sizes
 import kz.edu.kbtu.rateradar.presentation.theme.Spacing
 
-/** Everything about one office: address, hours, contacts, all rates, a calculator and the user's note. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun OfficeDetailsScreen(
@@ -141,7 +140,6 @@ private fun OfficeDetailsContent(
     Box(
         modifier = modifier
             .fillMaxSize()
-            // The keyboard of the calculator field must not cover the field.
             .imePadding()
             .verticalScroll(rememberScrollState()),
         contentAlignment = Alignment.TopCenter,
@@ -242,7 +240,6 @@ private fun SectionTitle(text: String) {
     Text(text = text, style = MaterialTheme.typography.titleMedium)
 }
 
-/** The note is edited on the Favorites tab, here it is only shown. */
 @Composable
 private fun NoteSection(note: String) {
     SectionTitle(stringResource(R.string.your_note))

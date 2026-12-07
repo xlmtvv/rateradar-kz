@@ -20,7 +20,6 @@ import kz.edu.kbtu.rateradar.R
 import kz.edu.kbtu.rateradar.domain.usecase.UpdateFavoriteNoteUseCase
 import kz.edu.kbtu.rateradar.presentation.theme.RateRadarTheme
 
-/** A dialog to edit the personal note of a favorite office. An empty note clears it. */
 @Composable
 fun NoteDialog(
     officeName: String,
@@ -61,8 +60,6 @@ fun NoteDialog(
                     .fillMaxWidth()
                     .focusRequester(focusRequester),
             )
-            // The keyboard opens right away, so the user can start typing. The request stays next to the field:
-            // the dialog has its own window, and after a rotation the field must be on screen before it takes focus.
             LaunchedEffect(Unit) { focusRequester.requestFocus() }
         },
         confirmButton = {

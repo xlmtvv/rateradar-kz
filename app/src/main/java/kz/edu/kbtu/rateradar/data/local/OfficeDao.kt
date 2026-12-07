@@ -22,7 +22,6 @@ interface OfficeDao {
     @Query("DELETE FROM offices")
     suspend fun deleteAll()
 
-    /** Replaces the whole cache in one transaction, so the screen never sees an empty table. */
     @Transaction
     suspend fun replaceAll(offices: List<OfficeEntity>) {
         deleteAll()

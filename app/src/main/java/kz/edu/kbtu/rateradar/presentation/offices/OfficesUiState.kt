@@ -15,9 +15,7 @@ data class OfficesUiState(
     val favoriteIds: Set<String> = emptySet(),
     val status: ScreenStatus = ScreenStatus.LOADING,
     val isRefreshing: Boolean = false,
-    /** The update failed, but saved offices are shown. The screen offers Retry in a Snackbar. */
     val showOfflineMessage: Boolean = false,
-    /** Location permission was denied, so the screen explains why it is needed. */
     val showLocationRationale: Boolean = false,
     @StringRes val message: Int? = null,
 )

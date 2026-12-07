@@ -29,7 +29,6 @@ fun AppNavHost(
         composable(Routes.AUTH) {
             AuthRoute(
                 onSignedIn = {
-                    // Remove the sign-in screen, so Back does not return to it.
                     navController.navigate(Routes.OFFICES) {
                         popUpTo(Routes.AUTH) { inclusive = true }
                     }
@@ -45,11 +44,9 @@ fun AppNavHost(
         composable(Routes.PROFILE) {
             ProfileRoute(
                 onSignedOut = {
-                    // Clear the whole back stack and start again from the sign-in screen.
                     navController.navigate(Routes.AUTH) {
                         popUpTo(navController.graph.id) { inclusive = true }
                     }
-                    // Forget the saved tabs, so the next account does not see this account's screens.
                     navController.clearBackStack(Routes.FAVORITES)
                     navController.clearBackStack(Routes.PROFILE)
                 },
@@ -67,7 +64,6 @@ fun AppNavHost(
     }
 }
 
-/** Opens a bottom-bar tab. Each tab keeps its own state, and tapping a tab twice does nothing. */
 fun NavHostController.navigateToTab(destination: TopLevelDestination) {
     navigate(destination.route) {
         popUpTo(Routes.OFFICES) { saveState = true }
@@ -76,10 +72,6 @@ fun NavHostController.navigateToTab(destination: TopLevelDestination) {
     }
 }
 
-/**
- * A screen that is already leaving is no longer RESUMED, so its clicks are ignored.
- * Without this check a quick double tap on Back pops two screens and leaves an empty screen.
- */
 private fun NavBackStackEntry.isResumed(): Boolean = lifecycle.currentState == Lifecycle.State.RESUMED
 
 private fun NavHostController.openOffice(from: NavBackStackEntry, officeId: String) {

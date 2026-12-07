@@ -7,8 +7,6 @@ import kz.edu.kbtu.rateradar.domain.model.Currency
 import kz.edu.kbtu.rateradar.domain.model.SortOrder
 import kz.edu.kbtu.rateradar.domain.model.ThemeMode
 
-// The domain layer knows nothing about Android, so translated names live here.
-
 @StringRes
 fun City.labelRes(): Int = when (this) {
     City.ALMATY -> R.string.city_almaty

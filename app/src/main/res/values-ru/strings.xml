@@ -2,7 +2,6 @@
 <resources>
     <string name="app_name">RateRadar</string>
 
-    <!-- Auth -->
     <string name="auth_subtitle">Сравнивайте курсы валют по всему Казахстану</string>
     <string name="sign_in">Войти</string>
     <string name="create_account">Регистрация</string>
@@ -19,7 +18,6 @@
     <string name="error_no_connection">Нет подключения к интернету. Проверьте его и попробуйте снова.</string>
     <string name="error_unknown">Что-то пошло не так. Попробуйте снова.</string>
 
-    <!-- Navigation -->
     <string name="tab_offices">Обменники</string>
     <string name="tab_favorites">Избранное</string>
     <string name="tab_profile">Профиль</string>
@@ -28,14 +26,12 @@
     <string name="title_office">Обменник</string>
     <string name="back">Назад</string>
 
-    <!-- Cities -->
     <string name="city_almaty">Алматы</string>
     <string name="city_astana">Астана</string>
     <string name="city_shymkent">Шымкент</string>
     <string name="city_pavlodar">Павлодар</string>
     <string name="change_city">Город: %1$s. Сменить город</string>
 
-    <!-- Currencies -->
     <string name="currency_usd">Доллар США</string>
     <string name="currency_eur">Евро</string>
     <string name="currency_rub">Российский рубль</string>
@@ -43,7 +39,6 @@
     <string name="currency_gbp">Британский фунт</string>
     <string name="currency_kgs">Киргизский сом</string>
 
-    <!-- Offices -->
     <string name="refresh_rates">Обновить курсы</string>
     <string name="search_hint">Поиск по названию или адресу</string>
     <string name="clear_search">Очистить поиск</string>
@@ -71,7 +66,6 @@
     <string name="open_settings">Открыть настройки</string>
     <string name="close">Закрыть</string>
 
-    <!-- Office details -->
     <string name="call">Позвонить</string>
     <string name="open_in_maps">Открыть на карте</string>
     <string name="no_app_found">Нет приложения, которое может это открыть</string>
@@ -90,7 +84,6 @@
     <string name="office_not_found_title">Обменник не найден</string>
     <string name="office_not_found_text">Этого обменника больше нет в списке.</string>
 
-    <!-- Favorites -->
     <string name="favorite_added">Добавлено в избранное</string>
     <string name="favorite_removed">Удалено из избранного</string>
     <string name="favorite_error">Не удалось сохранить изменение. Попробуйте снова.</string>
@@ -108,7 +101,6 @@
     <string name="note_saved">Заметка сохранена</string>
     <string name="note_error">Не удалось сохранить заметку. Попробуйте снова.</string>
 
-    <!-- Profile -->
     <string name="signed_in">Вы вошли в аккаунт</string>
     <string name="theme">Тема</string>
     <string name="theme_system">Системная</string>

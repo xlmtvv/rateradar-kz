@@ -26,13 +26,11 @@ import kz.edu.kbtu.rateradar.presentation.navigation.navigateToTab
 import kz.edu.kbtu.rateradar.presentation.theme.RateRadarTheme
 import org.koin.androidx.compose.koinViewModel
 
-/** The root of the UI: applies the chosen theme and shows the screens with the bottom bar. */
 @Composable
 fun RateRadarRoot(viewModel: MainViewModel = koinViewModel()) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     when (val state = uiState) {
-        // Settings are read in a few milliseconds; the window background is already the theme color.
         MainUiState.Loading -> Box(Modifier.fillMaxSize())
         is MainUiState.Ready -> {
             val darkTheme = when (state.themeMode) {
@@ -63,7 +61,6 @@ private fun RateRadarApp(startRoute: String) {
                 )
             }
         },
-        // Every screen has its own Scaffold that handles the system bars.
         contentWindowInsets = WindowInsets(0),
     ) { innerPadding ->
         AppNavHost(

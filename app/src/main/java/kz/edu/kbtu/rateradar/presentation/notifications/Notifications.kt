@@ -16,10 +16,8 @@ import kz.edu.kbtu.rateradar.R
 
 const val NOTIFICATION_CHANNEL_ID = "rate_news"
 
-// A new message replaces the previous one.
 private const val NOTIFICATION_ID = 1
 
-/** Android 8+ shows a notification only in a channel, so the app creates it at start. */
 fun createNotificationChannel(context: Context) {
     val channel = NotificationChannel(
         NOTIFICATION_CHANNEL_ID,
@@ -29,7 +27,6 @@ fun createNotificationChannel(context: Context) {
     context.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
 }
 
-/** Shows a notification that opens the app. Does nothing when the user has not allowed notifications. */
 fun showNotification(context: Context, title: String, text: String) {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
         ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED

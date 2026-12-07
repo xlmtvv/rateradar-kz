@@ -9,7 +9,6 @@ data class GeoPoint(
     val latitude: Double,
     val longitude: Double,
 ) {
-    /** Straight-line distance in kilometers (haversine formula). */
     fun distanceKmTo(other: GeoPoint): Double {
         val dLat = Math.toRadians(other.latitude - latitude)
         val dLon = Math.toRadians(other.longitude - longitude)

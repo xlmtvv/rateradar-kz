@@ -51,7 +51,6 @@ import kz.edu.kbtu.rateradar.presentation.theme.RateRadarTheme
 import kz.edu.kbtu.rateradar.presentation.theme.Sizes
 import kz.edu.kbtu.rateradar.presentation.theme.Spacing
 
-/** Sign in or create an account with email and password. */
 @Composable
 fun AuthScreen(
     state: AuthUiState,

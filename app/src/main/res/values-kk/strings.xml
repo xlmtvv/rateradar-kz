@@ -2,7 +2,6 @@
 <resources>
     <string name="app_name">RateRadar</string>
 
-    <!-- Auth -->
     <string name="auth_subtitle">Қазақстан бойынша валюта бағамдарын салыстырыңыз</string>
     <string name="sign_in">Кіру</string>
     <string name="create_account">Тіркелу</string>
@@ -19,7 +18,6 @@
     <string name="error_no_connection">Интернет байланысы жоқ. Байланысты тексеріп, қайталап көріңіз.</string>
     <string name="error_unknown">Бірдеңе дұрыс болмады. Қайталап көріңіз.</string>
 
-    <!-- Navigation -->
     <string name="tab_offices">Айырбастау</string>
     <string name="tab_favorites">Таңдаулылар</string>
     <string name="tab_profile">Профиль</string>
@@ -28,14 +26,12 @@
     <string name="title_office">Айырбастау орны</string>
     <string name="back">Артқа</string>
 
-    <!-- Cities -->
     <string name="city_almaty">Алматы</string>
     <string name="city_astana">Астана</string>
     <string name="city_shymkent">Шымкент</string>
     <string name="city_pavlodar">Павлодар</string>
     <string name="change_city">Қала: %1$s. Қаланы ауыстыру</string>
 
-    <!-- Currencies -->
     <string name="currency_usd">АҚШ доллары</string>
     <string name="currency_eur">Еуро</string>
     <string name="currency_rub">Ресей рублі</string>
@@ -43,7 +39,6 @@
     <string name="currency_gbp">Британ фунты</string>
     <string name="currency_kgs">Қырғыз сомы</string>
 
-    <!-- Offices -->
     <string name="refresh_rates">Бағамдарды жаңарту</string>
     <string name="search_hint">Атауы немесе мекенжайы бойынша іздеу</string>
     <string name="clear_search">Іздеуді тазалау</string>
@@ -71,7 +66,6 @@
     <string name="open_settings">Баптауларды ашу</string>
     <string name="close">Жабу</string>
 
-    <!-- Office details -->
     <string name="call">Қоңырау шалу</string>
     <string name="open_in_maps">Картадан ашу</string>
     <string name="no_app_found">Мұны ашатын қолданба табылмады</string>
@@ -90,7 +84,6 @@
     <string name="office_not_found_title">Айырбастау орны табылмады</string>
     <string name="office_not_found_text">Бұл айырбастау орны енді тізімде жоқ.</string>
 
-    <!-- Favorites -->
     <string name="favorite_added">Таңдаулыларға қосылды</string>
     <string name="favorite_removed">Таңдаулылардан алынды</string>
     <string name="favorite_error">Өзгеріс сақталмады. Қайталап көріңіз.</string>
@@ -108,7 +101,6 @@
     <string name="note_saved">Жазба сақталды</string>
     <string name="note_error">Жазба сақталмады. Қайталап көріңіз.</string>
 
-    <!-- Profile -->
     <string name="signed_in">Аккаунтқа кірдіңіз</string>
     <string name="theme">Тақырып</string>
     <string name="theme_system">Жүйелік</string>

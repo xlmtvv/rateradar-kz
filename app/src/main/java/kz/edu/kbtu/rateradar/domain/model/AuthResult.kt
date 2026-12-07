@@ -1,6 +1,5 @@
 package kz.edu.kbtu.rateradar.domain.model
 
-/** The result of signing in or creating an account. */
 sealed interface AuthResult {
     data object Success : AuthResult
     data object WrongCredentials : AuthResult

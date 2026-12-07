@@ -2,8 +2,6 @@ package kz.edu.kbtu.rateradar.data.remote
 
 import com.google.gson.annotations.SerializedName
 
-// Fields are nullable because the JSON comes from the network and may miss a value.
-
 data class OfficesResponseDto(
     @SerializedName("generated_at") val generatedAt: String?,
     @SerializedName("offices") val offices: List<OfficeDto>?,

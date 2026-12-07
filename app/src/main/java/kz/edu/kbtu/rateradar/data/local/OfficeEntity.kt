@@ -17,7 +17,6 @@ data class OfficeEntity(
     val rates: List<RateEntity>,
 )
 
-/** Stored inside [OfficeEntity] as JSON text, see [RatesConverter]. */
 data class RateEntity(
     val currency: String,
     val buy: Double,

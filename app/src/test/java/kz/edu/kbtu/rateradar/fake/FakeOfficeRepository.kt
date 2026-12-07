@@ -8,7 +8,6 @@ import kz.edu.kbtu.rateradar.domain.model.City
 import kz.edu.kbtu.rateradar.domain.model.Office
 import kz.edu.kbtu.rateradar.domain.repository.OfficeRepository
 
-/** Works like the real repository: screens read the "cache", refresh copies [serverOffices] into it. */
 class FakeOfficeRepository(
     cachedOffices: List<Office> = emptyList(),
     var serverOffices: List<Office> = emptyList(),

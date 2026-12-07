@@ -31,10 +31,8 @@ import kz.edu.kbtu.rateradar.presentation.theme.Spacing
 
 private const val MAX_AMOUNT_LENGTH = 9
 
-/** "How much is 100 USD here?" The user types an amount and sees the totals at this office's [rate]. */
 @Composable
 fun ExchangeCalculator(rate: CurrencyRate, modifier: Modifier = Modifier) {
-    // Only this field uses the text, so it lives here. rememberSaveable keeps it after a rotation.
     var amountText by rememberSaveable { mutableStateOf("") }
     val amount = amountText.replace(',', '.').toDoubleOrNull()
 
@@ -43,7 +41,6 @@ fun ExchangeCalculator(rate: CurrencyRate, modifier: Modifier = Modifier) {
             OutlinedTextField(
                 value = amountText,
                 onValueChange = { text ->
-                    // Digits and one separator only, so the text is always a number or empty.
                     val separators = text.count { it == '.' || it == ',' }
                     val onlyNumberChars = text.all { it.isDigit() || it == '.' || it == ',' }
                     if (text.length <= MAX_AMOUNT_LENGTH && separators <= 1 && onlyNumberChars) {
@@ -62,7 +59,6 @@ fun ExchangeCalculator(rate: CurrencyRate, modifier: Modifier = Modifier) {
     }
 }
 
-/** "You pay (buying)    45,800.00 ₸". A dash until the user types a number. */
 @Composable
 private fun TotalRow(label: String, total: Double?) {
     Row(

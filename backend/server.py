@@ -1,16 +1,3 @@
-"""
-RateRadar backend server.
-
-Every 10 minutes it downloads fresh rates from kurs.kz (update_offices.py) and keeps
-the last good result in memory and in a cache file. The Android app reads it with Retrofit:
-
-    GET /api/v1/offices   all offices with their buy and sell rates (JSON)
-    GET /health           when the rates were downloaded and how many offices there are
-
-Run locally:  python3 backend/server.py   then open http://127.0.0.1:4200/api/v1/offices
-On the server it runs as the systemd service "rateradar" behind nginx (see backend/deploy/).
-"""
-
 import json
 import logging
 import os
@@ -27,7 +14,6 @@ REFRESH_SECONDS = 10 * 60
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 
-# The last good answer. Requests read it while the refresh thread replaces it.
 latest = {"body": b"", "generated_at": None, "offices": 0}
 latest_lock = threading.Lock()
 
@@ -38,11 +24,10 @@ def save(result: dict) -> None:
         latest.update(body=body, generated_at=result["generated_at"], offices=len(result["offices"]))
     temp_file = CACHE_FILE.with_suffix(".tmp")
     temp_file.write_bytes(body)
-    temp_file.replace(CACHE_FILE)  # the cache file is never half-written
+    temp_file.replace(CACHE_FILE)
 
 
 def load_cache() -> None:
-    """After a restart the previous rates are served at once, before the first download ends."""
     if CACHE_FILE.exists():
         save(json.loads(CACHE_FILE.read_text(encoding="utf-8")))
         logging.info("Loaded %s offices from %s", latest["offices"], CACHE_FILE)
@@ -53,7 +38,7 @@ def refresh_forever() -> None:
         try:
             save(download_offices())
             logging.info("Downloaded %s offices", latest["offices"])
-        except Exception:  # kurs.kz is down or changed its page: keep serving the previous rates
+        except Exception:
             logging.exception("Refresh failed, the previous rates stay")
         time.sleep(REFRESH_SECONDS)
 
@@ -83,7 +68,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def log_message(self, format: str, *args) -> None:
-        pass  # nginx already writes the access log
+        pass
 
 
 if __name__ == "__main__":
