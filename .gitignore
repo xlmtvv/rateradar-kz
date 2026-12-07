@@ -22,3 +22,7 @@ sis-files/
 /Android_final_project*.pdf
 screenshots/firebase-users.jpg
 public/
+
+# Not part of the app
+output/
+__pycache__/

@@ -1,5 +1,7 @@
 # SIS4 architecture plan
 
+> Historical plan from SIS4. Several class names below were replaced later; the final architecture is described in the root [README](../README.md#architecture).
+
 ![RateRadar MVVM architecture](04_mvvm_architecture.png)
 
 ## Layers
