@@ -73,6 +73,10 @@ Claude Code assisted with the final version:
 - an edge-case pass on the emulator (rotation, the app closed in the background, double taps, landscape keyboard,
   large font), which found and fixed a crash in the note dialog after rotation and an empty screen after a double tap on Back;
 - the amount calculator on the details screen, an idea taken from the converter in Tiynex.
+- a final audit by ten independent AI reviewers (architecture, data, UI, Firebase, backend, docs and others).
+  It found five real bugs, which were fixed and checked on the emulator: the Undo Snackbar never hid,
+  broken JSON could crash the app, the sort order could switch back to Nearest, the notification button
+  did nothing after a refusal, and the calculator accepted "1.2.3".
 
 Firestore security rules were checked with the Firebase Local Emulator Suite: a user can read and write only `users/{own uid}/…`, other paths are denied.
 The README section "Trace one tap through all layers" is a study guide for the defense.
