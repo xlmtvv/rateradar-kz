@@ -2,13 +2,13 @@ package kz.edu.kbtu.rateradar.data.remote
 
 import retrofit2.http.GET
 
-/** Our backend (backend/update_offices.py) publishes all offices as one JSON file. */
+/** Our backend (backend/server.py) runs on a server and refreshes the rates from kurs.kz every 10 minutes. */
 interface RateRadarApi {
 
-    @GET("api/v1/offices.json")
+    @GET("api/v1/offices")
     suspend fun getOffices(): OfficesResponseDto
 
     companion object {
-        const val BASE_URL = "https://raw.githubusercontent.com/xlmtvv/rateradar-kz/data/"
+        const val BASE_URL = "https://rateradar-213-155-21-106.sslip.io/"
     }
 }

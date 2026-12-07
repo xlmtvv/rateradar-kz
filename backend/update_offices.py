@@ -1,14 +1,11 @@
 """
-RateRadar backend.
+RateRadar backend: reading exchange rates from kurs.kz.
 
-Downloads exchange offices and their buy/sell rates from kurs.kz
-and saves them as one JSON file: public/api/v1/offices.json
+download_offices() downloads the exchange offices of four cities from kurs.kz,
+keeps the six currencies the app needs and returns them as one dict.
+backend/server.py calls it every 10 minutes and serves the result to the app.
 
-backend/publish.sh runs this script and publishes the file to the "data" branch,
-so the Android app can read it with Retrofit:
-https://raw.githubusercontent.com/xlmtvv/rateradar-kz/data/api/v1/offices.json
-
-Run locally:  python3 backend/update_offices.py
+Check it by hand:  python3 backend/update_offices.py
 """
 
 import json
@@ -16,12 +13,10 @@ import re
 import time
 import urllib.request
 from datetime import datetime, timezone
-from pathlib import Path
 
 CITIES = ["almaty", "astana", "shymkent", "pavlodar"]
 CURRENCIES = ["USD", "EUR", "RUB", "CNY", "GBP", "KGS"]
 DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
-OUTPUT_FILE = Path("public/api/v1/offices.json")
 USER_AGENT = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36"
@@ -107,7 +102,8 @@ def to_office(raw: dict, city: str) -> dict | None:
     }
 
 
-def main() -> None:
+def download_offices() -> dict:
+    """All offices of the four cities with their rates. Raises an error if kurs.kz gives nothing."""
     offices = {}
     for city in CITIES:
         page = download_page(city)
@@ -115,20 +111,18 @@ def main() -> None:
             office = to_office(raw, city)
             if office is not None:
                 offices[office["id"]] = office
-        print(f"{city}: {sum(1 for o in offices.values() if o['city'] == city)} offices")
         time.sleep(2)  # be polite to kurs.kz
 
     if not offices:
-        raise SystemExit("No offices were downloaded, keeping the previous file")
-
-    OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
-    result = {
+        raise RuntimeError("kurs.kz returned no offices")
+    return {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "offices": list(offices.values()),
     }
-    OUTPUT_FILE.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"Saved {len(offices)} offices to {OUTPUT_FILE}")
 
 
 if __name__ == "__main__":
-    main()
+    result = download_offices()
+    for city in CITIES:
+        print(f"{city}: {sum(1 for o in result['offices'] if o['city'] == city)} offices")
+    print(f"{len(result['offices'])} offices, generated at {result['generated_at']}")

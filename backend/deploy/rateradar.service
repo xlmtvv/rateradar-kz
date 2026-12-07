@@ -1,0 +1,22 @@
+# systemd service: starts backend/server.py at boot and restarts it if it stops.
+[Unit]
+Description=RateRadar KZ backend (exchange rates API)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 -B /opt/rateradar/backend/server.py
+Environment=RATERADAR_PORT=4200
+Environment=RATERADAR_CACHE=/var/lib/rateradar/offices.json
+# A separate user without rights; the cache lives in /var/lib/rateradar.
+DynamicUser=yes
+StateDirectory=rateradar
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

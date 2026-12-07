@@ -36,21 +36,41 @@ Final project for **Android Development (KBTU, Fall 2026)** by Alisher Mutaliyev
 
 ```mermaid
 flowchart LR
-    K[kurs.kz] -->|backend/update_offices.py| J[offices.json<br/>branch &quot;data&quot;]
-    J -->|Retrofit + Gson| R[(Room cache)]
+    K[kurs.kz] -->|every 10 minutes| B[Backend<br/>backend/server.py]
+    B -->|HTTPS, Retrofit + Gson| R[(Room cache)]
     R -->|Flow| U[Offices screen]
     U -->|favorites| F[(Cloud Firestore<br/>users/uid/favorites)]
 ```
 
-The **backend** is a small Python script, [`backend/update_offices.py`](backend/update_offices.py), that uses only the standard library.
-It downloads the exchange offices from kurs.kz, keeps the six currencies and four cities the app needs,
-and writes one JSON file. [`backend/publish.sh`](backend/publish.sh) runs the script and publishes the file to the `data`
-branch of this repository. GitHub serves it at:
+The app does not read kurs.kz itself. Our backend downloads the rates from kurs.kz every 10 minutes
+and gives them to the app as one JSON answer. The app reads it with Retrofit, saves it in Room and always
+shows the data from Room (offline-first, with Room as the single source of truth).
+Pull to refresh or the refresh button asks the backend again.
 
-`https://raw.githubusercontent.com/xlmtvv/rateradar-kz/data/api/v1/offices.json`
+## Backend
 
-The app reads this file with Retrofit, saves it in Room and always shows the data from Room
-(offline-first, with Room as the single source of truth).
+A small Python service in [`backend/`](backend/). It uses only the standard library.
+
+- [`update_offices.py`](backend/update_offices.py) downloads the exchange offices of four cities from kurs.kz
+  and keeps the six currencies the app needs.
+- [`server.py`](backend/server.py) repeats this every 10 minutes and keeps the last good result in memory and in a cache file.
+  If kurs.kz is down, it keeps serving the previous rates. After a restart it serves the cached rates at once.
+
+| Request | Answer |
+|---|---|
+| `GET /api/v1/offices` | all offices with their buy and sell rates |
+| `GET /health` | `{"status": "ok", "generated_at": "...", "offices": 251}` |
+
+It runs on a Linux server as the systemd service `rateradar`, behind nginx with a Let's Encrypt certificate:
+<https://rateradar-213-155-21-106.sslip.io/api/v1/offices> ([health](https://rateradar-213-155-21-106.sslip.io/health)).
+[sslip.io](https://sslip.io) turns the server's IP address into a domain name, so HTTPS works without buying a domain.
+Android blocks plain HTTP by default, so HTTPS is required.
+
+- **Run on your computer:** `python3 backend/server.py` (Python 3.10 or newer), then open <http://127.0.0.1:4200/api/v1/offices>.
+- **Deploy a change:** `sh backend/deploy/deploy.sh`. It copies `backend/` to the server and restarts the service.
+- **One-time server setup:** [`rateradar.service`](backend/deploy/rateradar.service) (systemd) and
+  [`nginx-rateradar.conf`](backend/deploy/nginx-rateradar.conf) (nginx). The certificate comes from
+  `certbot certonly --webroot -w /var/www/html -d rateradar-213-155-21-106.sslip.io`, and certbot renews it.
 
 ## Architecture
 
@@ -122,10 +142,10 @@ app/src/main/java/kz/edu/kbtu/rateradar/
    3. Authentication → Sign-in method → enable **Email/Password**.
    4. Create a **Cloud Firestore** database and publish the rules from [`firestore.rules`](firestore.rules).
       With these rules each user can read and write only `users/{their uid}/…`.
-3. **API key:** not needed, because the offices JSON is public.
+3. **API key:** not needed, because the offices API is public.
 4. Run the `app` configuration on an emulator or a phone with Android 8.0 or newer.
    For **Nearest** on the emulator, set a location in Almaty under *Extended controls → Location*.
-5. To refresh the offices data, run `sh backend/publish.sh`. It needs Python 3.10 or newer and no extra packages.
+5. The backend already runs on the server. To run or deploy it yourself, see [Backend](#backend).
 
 ```bash
 ./gradlew assembleDebug          # APK in app/build/outputs/apk/debug/
@@ -203,7 +223,7 @@ Edge cases checked on the emulator:
 - System font size 200%: rates in the table stay on one line (`components/RatesTable.kt`).
 - No internet and location permission denied. If the location is turned off on the phone, Allow opens the location settings, and after coming back the list is sorted by distance (`OfficesRoute.kt`).
 - Notification permission denied: the button changes to Open settings, and the row is checked again after coming back (`profile/ProfileRoute.kt`).
-- A broken offices file from the server shows the error state instead of crashing (`OfficeRepositoryImpl.refreshOffices`).
+- A broken JSON answer from the server shows the error state instead of crashing (`OfficeRepositoryImpl.refreshOffices`).
 
 Unit tests (27) live in `app/src/test/`. They cover the use cases (`GetOfficesUseCaseTest`, `FavoriteUseCasesTest`), the calculator math (`CurrencyRateTest`) and three ViewModels with fake repositories.
 

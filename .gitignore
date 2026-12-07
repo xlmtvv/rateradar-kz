@@ -21,7 +21,7 @@ sis-files/
 .codex/
 /Android_final_project*.pdf
 screenshots/firebase-users.jpg
-public/
+offices-cache.*
 
 # Not part of the app
 output/
